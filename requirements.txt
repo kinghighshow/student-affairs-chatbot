@@ -1,0 +1,26 @@
+# Web app
+flask>=3.0
+python-dotenv>=1.0
+
+# NLP preprocessing
+spacy>=3.7
+nltk>=3.8
+
+# LLM backbone and deep learning
+torch>=2.2
+transformers>=4.40
+
+# Classic ML, data handling and evaluation
+scikit-learn>=1.4
+pandas>=2.1
+numpy>=1.26
+matplotlib>=3.8
+
+# PDF extraction for building the knowledge base
+pdfplumber>=0.11
+
+# Optional LLM fallback
+openai>=1.30
+
+# Testing
+pytest>=8.0
