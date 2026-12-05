@@ -1,0 +1,41 @@
+# Raw data: the original FAQ PDFs and any other source documents stay out of git
+data/raw/*
+!data/raw/README.md
+*.pdf
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Model weights and checkpoints
+model/*
+!model/.gitkeep
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.h5
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs and outputs
+logs/
+*.log
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
