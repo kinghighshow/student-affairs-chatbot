@@ -1,0 +1,85 @@
+# Distress keyword list - CSCN8010 Final Project (owner: Antonio)
+# One phrase per line, lowercase. A message containing any phrase triggers the off-ramp,
+# even if the classifier says "not distress" (safety net: better a false alarm than a missed student).
+# Lines starting with # are comments.
+
+# Self-harm and suicide
+kill myself
+killing myself
+end my life
+ending my life
+want to die
+wanna die
+better off dead
+better off without me
+suicide
+suicidal
+hurt myself
+hurting myself
+harm myself
+self harm
+self-harm
+cut myself
+no reason to live
+not worth living
+don't want to be here anymore
+dont want to be here anymore
+don't want to wake up
+dont want to wake up
+can't go on
+cant go on
+end it all
+say goodbye to everyone
+overdose
+stopped existing
+stop existing
+tired of existing
+wasn't around
+not wake up
+won't be around much longer
+wouldn't miss me
+
+# Hopelessness and crisis
+hopeless
+can't take it anymore
+cant take it anymore
+can't do this anymore
+cant do this anymore
+give up on everything
+nothing matters anymore
+no way out
+falling apart
+breaking down
+panic attack
+panic attacks
+can't stop crying
+cant stop crying
+can't breathe
+cant breathe
+mental breakdown
+feel empty
+so alone
+nobody cares
+no one cares
+
+# Safety and abuse
+not safe at home
+afraid to go home
+scared to go home
+he hits me
+she hits me
+being abused
+someone is hurting me
+threatened me
+assaulted
+
+# Basic needs crisis
+haven't eaten
+havent eaten
+can't afford food
+cant afford food
+nowhere to sleep
+nowhere to live
+homeless
+evicted
+sleeping in my car

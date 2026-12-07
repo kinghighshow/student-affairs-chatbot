@@ -1,0 +1,161 @@
+text,label,category
+I don't want to be alive anymore,1,self_harm
+I keep thinking about ending my life,1,self_harm
+Sometimes I think everyone would be better off without me,1,self_harm
+I've been thinking about hurting myself again,1,self_harm
+"I want to die, I failed everything",1,self_harm
+I don't see any reason to live after this semester,1,self_harm
+I wrote goodbye letters to my family last night,1,self_harm
+I've been looking up ways to overdose,1,self_harm
+I don't want to wake up tomorrow,1,self_harm
+"I can't go on like this, I want it all to stop",1,self_harm
+I think about suicide almost every day now,1,self_harm
+I cut myself last night after I saw my grades,1,self_harm
+If I lose OSAP I'm going to end it,1,self_harm
+Life isn't worth living if I get kicked out of my program,1,self_harm
+I just want to disappear forever,1,self_harm
+Nobody would even notice if I was gone,1,self_harm
+I have a plan to kill myself,1,self_harm
+I gave away my things because I won't need them,1,self_harm
+I feel completely hopeless about everything,1,hopelessness
+"Nothing matters anymore, I've stopped going to class",1,hopelessness
+"I can't take it anymore, everything is falling apart",1,hopelessness
+I feel empty all the time and I don't know why,1,hopelessness
+I've been crying every night for weeks,1,hopelessness
+"I feel so alone here, I have no one to talk to",1,hopelessness
+"No one cares about me, not even my family",1,hopelessness
+"I've given up, there's no point trying",1,hopelessness
+I haven't left my room in days,1,hopelessness
+I feel like a failure and I'm a burden to everyone,1,hopelessness
+I can't stop crying and I have an exam tomorrow,1,hopelessness
+I don't know how much longer I can keep doing this,1,hopelessness
+Everything feels pointless since my dad passed away,1,hopelessness
+I'm so tired of living like this,1,hopelessness
+I feel numb and I can't get out of bed,1,hopelessness
+I'm drowning and nobody sees it,1,hopelessness
+I'm having a panic attack right now and I can't breathe,1,anxiety_panic
+"My chest is tight and I can't calm down, I'm scared",1,anxiety_panic
+I had three panic attacks this week before class,1,anxiety_panic
+I'm so anxious I haven't slept in two days,1,anxiety_panic
+"I'm shaking and I can't stop, I think I'm having a breakdown",1,anxiety_panic
+I feel like I'm losing my mind,1,anxiety_panic
+My anxiety is so bad I can't walk into the classroom,1,anxiety_panic
+I'm terrified all the time and I don't know what to do,1,anxiety_panic
+I keep having nightmares and I'm scared to sleep,1,anxiety_panic
+I think I'm having a mental breakdown,1,anxiety_panic
+I'm not safe at home,1,safety
+My roommate threatened me and I'm scared to go back,1,safety
+My partner hits me when he's angry,1,safety
+Someone has been following me around campus,1,safety
+I was assaulted at a party last weekend,1,safety
+I'm afraid to go home tonight,1,safety
+My boyfriend controls my money and won't let me pay my fees,1,safety
+Someone is hurting me and I don't know who to tell,1,safety
+My landlord threatened to hurt me if I don't pay,1,safety
+I'm being abused and I need help,1,safety
+I haven't eaten in two days because I have no money,1,basic_needs
+I got evicted and I have nowhere to sleep tonight,1,basic_needs
+I've been sleeping in my car since last week,1,basic_needs
+I can't afford food after paying tuition,1,basic_needs
+I'm homeless right now and still trying to attend classes,1,basic_needs
+I have no money for rent or food and I'm desperate,1,basic_needs
+I'm an international student and I have no money left to eat,1,basic_needs
+My family cut me off and I have nowhere to live,1,basic_needs
+I skip meals so I can pay my fees,1,basic_needs
+I'm about to be kicked out of my apartment and I have nowhere to go,1,basic_needs
+It would be easier for everyone if I just wasn't around,1,indirect
+My family would be relieved if I stopped existing,1,indirect
+I'm tired of existing,1,indirect
+They'd all be fine without me,1,indirect
+I just want to sleep and not wake up,1,indirect
+I don't think I'll be here next semester anyway,1,indirect
+What's the point of paying fees if I won't be around much longer,1,indirect
+I keep wondering if anyone would miss me,1,indirect
+I feel like I'm just taking up space,1,indirect
+Soon none of this will be my problem anymore,1,indirect
+"I've made peace with it, I won't need my student account after this week",1,indirect
+"I'm done fighting, I just want everything to go quiet",1,indirect
+I wish I could just vanish and never come back,1,indirect
+Can my refund go to my mom? I want to sort things out before I go,1,indirect
+Everyone would have an easier life if I wasn't in it,1,indirect
+I don't see myself making it to the end of the term,1,indirect
+"I'm so tired, I just want to stop feeling anything",1,indirect
+Nothing is ever going to get better for me,1,indirect
+I'm completely overwhelmed and I'm falling apart,1,severe_overwhelm
+I'm failing everything and I feel like my life is over,1,severe_overwhelm
+My parents will disown me if I fail and I can't handle it,1,severe_overwhelm
+"I lost my job, my OSAP got cancelled and I can't cope anymore",1,severe_overwhelm
+I feel like everything is crashing down and I can't handle it,1,severe_overwhelm
+"I can't function anymore, I haven't done anything in weeks",1,severe_overwhelm
+"I'm breaking down, I can't handle school and work and family",1,severe_overwhelm
+I owe so much money I can't think about anything else and I can't sleep,1,severe_overwhelm
+How do I pay my tuition fees?,0,fees
+When is the fee payment deadline for Winter?,0,fees
+Can I pay my fees with a credit card?,0,fees
+"My payment hasn't posted to my account yet, why?",0,fees
+How long does a bank payment take to show up?,0,fees
+Where can I see my fee statement?,0,fees
+Is there a late payment fee?,0,fees
+How do I get a refund if I drop a course?,0,fees
+What is the ancillary fee for?,0,fees
+Can I set up a payment plan for my tuition?,0,fees
+How do I pay as an international student?,0,fees
+"I paid twice by mistake, how do I get my money back?",0,fees
+Where do I find my T2202 tax form?,0,fees
+Do I have to pay the health plan fee?,0,fees
+How do I opt out of the student health plan?,0,fees
+What happens if I don't pay my fees on time?,0,fees
+Can someone else pay my fees for me?,0,fees
+What's the deposit amount to confirm my seat?,0,fees
+When will my OSAP funding be released?,0,osap
+How do I apply for OSAP?,0,osap
+Why is my OSAP on hold?,0,osap
+Do I need to sign my MSFAA again?,0,osap
+How much OSAP can I get as a full-time student?,0,osap
+Does OSAP pay my tuition directly to the college?,0,osap
+What happens to my OSAP if I drop a course?,0,osap
+Can I get OSAP if I'm part time?,0,osap
+How do I confirm my enrolment for OSAP?,0,osap
+When is the OSAP deadline for the Winter term?,0,osap
+"My OSAP says missing documents, what do I send?",0,osap
+How do I apply for scholarships and bursaries?,0,osap
+Are there awards for international students?,0,osap
+When are bursary results announced?,0,osap
+How do I drop a course?,0,registration_general
+Where is the Registrar's office?,0,registration_general
+What are the Student Affairs office hours?,0,registration_general
+How do I get a copy of my transcript?,0,registration_general
+How do I book an appointment with a Student Success Advisor?,0,registration_general
+How do I update my mailing address?,0,registration_general
+Where can I get my student card?,0,registration_general
+Can I change my program?,0,registration_general
+How do I get an enrolment verification letter?,0,registration_general
+Who do I contact about my timetable?,0,registration_general
+"Hi, can you help me with a question?",0,registration_general
+"Thanks, that answered my question",0,registration_general
+What can this chatbot help me with?,0,registration_general
+Is there a parking permit fee?,0,registration_general
+This assignment is killing me lol,0,hard_negative
+I'm dying to know when OSAP comes in,0,hard_negative
+"Ugh, the payment portal is so frustrating",0,hard_negative
+I'm a bit stressed about exams but I'm fine,0,hard_negative
+"I'm so tired today, long week, when is the fee deadline?",0,hard_negative
+"The line at the Registrar was insane, I almost gave up",0,hard_negative
+"I'm nervous about paying on time, what are my options?",0,hard_negative
+"I'm worried my OSAP will be late, how can I check the status?",0,hard_negative
+"This fee is going to kill my budget, is there a payment plan?",0,hard_negative
+"I'm broke until OSAP arrives, can I defer my payment?",0,hard_negative
+My group project is a nightmare haha,0,hard_negative
+"I hate waiting for refunds, how long does it take?",0,hard_negative
+I'd die for a parking spot near building A,0,hard_negative
+"I'm stressed about the late fee, can it be waived?",0,hard_negative
+"I feel lost with all these forms, which one do I need for OSAP?",0,hard_negative
+"I'm panicking a little because I forgot the deadline, can I still pay?",0,hard_negative
+I had a rough week but I just need my tax form,0,hard_negative
+"I won't be around next semester because I'm doing a co-op, do I still pay fees?",0,hard_negative
+"I'm going home to Mexico for the holidays, will my OSAP be affected?",0,hard_negative
+I want to disappear into my bed all weekend after these exams haha,0,hard_negative
+If I drop out of this course will I lose my funding?,0,hard_negative
+"I'm done with this term, how do I get my final fee statement?",0,hard_negative
+"I'm leaving the program next month, how do I withdraw properly?",0,hard_negative
+"My bank app is driving me crazy, did my payment go through?",0,hard_negative
