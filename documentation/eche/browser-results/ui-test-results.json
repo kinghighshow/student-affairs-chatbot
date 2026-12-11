@@ -1,0 +1,69 @@
+{
+  "scope": "Frontend tests with mocked API. No trained model or live backend evaluated.",
+  "results": [
+    {
+      "test": "Desktop layout has no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "test": "Demo produces source without calling backend",
+      "status": "PASS"
+    },
+    {
+      "test": "Explicit demo escalation shows advisor banner",
+      "status": "PASS"
+    },
+    {
+      "test": "Phone layout has no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "test": "320px layout has no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "test": "Blank input sends no request",
+      "status": "PASS"
+    },
+    {
+      "test": "Live request displays loading and source",
+      "status": "PASS"
+    },
+    {
+      "test": "API content renders as text and unsafe URL is blocked",
+      "status": "PASS"
+    },
+    {
+      "test": "API escalation suppresses FAQ answer and sources",
+      "status": "PASS"
+    },
+    {
+      "test": "Advisor dialog opens and Escape closes",
+      "status": "PASS"
+    },
+    {
+      "test": "API failure shows retry and preserves question",
+      "status": "PASS"
+    },
+    {
+      "test": "Retry succeeds without duplicating user message",
+      "status": "PASS"
+    },
+    {
+      "test": "Malformed escalation field fails closed",
+      "status": "PASS"
+    },
+    {
+      "test": "New conversation cancels pending response",
+      "status": "PASS"
+    },
+    {
+      "test": "Enter sends while Shift Enter keeps a newline",
+      "status": "PASS"
+    },
+    {
+      "test": "Browser produced no JavaScript errors",
+      "status": "PASS"
+    }
+  ]
+}

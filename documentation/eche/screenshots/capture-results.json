@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-11",
+  "scope": "Local FAQ service and Chrome desktop/mobile emulation. Offline scenario intercepted with HTTP 503.",
+  "results": [
+    {
+      "test": "Live API health shows Online",
+      "status": "PASS"
+    },
+    {
+      "test": "Real FAQ reply and source rendered",
+      "status": "PASS"
+    },
+    {
+      "test": "Copy matches full answer",
+      "status": "PASS"
+    },
+    {
+      "test": "Advisor opens and closes",
+      "status": "PASS"
+    },
+    {
+      "test": "Long conversation scrolls without moving footer",
+      "status": "PASS"
+    },
+    {
+      "test": "Mobile fits viewport with equal compact bubble padding",
+      "status": "PASS"
+    },
+    {
+      "test": "Unavailable health endpoint shows Offline",
+      "status": "PASS"
+    }
+  ]
+}

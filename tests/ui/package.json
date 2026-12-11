@@ -1,0 +1,12 @@
+{
+  "name": "eche-chat-ui-tests",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test chat-core.test.cjs",
+    "test:browser": "node browser.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

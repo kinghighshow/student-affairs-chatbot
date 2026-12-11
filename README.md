@@ -13,7 +13,13 @@ Final project for **CSCN8010 – Foundations of Machine Learning Frameworks**, C
 | John    | Knowledge base and data: FAQ dataset, training data, preprocessing |
 | Antonio | Safety, testing and documentation: distress data, evaluation, README and user manual |
 
-## How it works
+## Current working preview — Eche’s UI
+
+Updated 11 December 2026. Run `python3 preview_ui.py` and open http://127.0.0.1:8010/ . This uses Python’s standard library and the existing FAQ CSVs; it needs no API key. For phone testing on the same Wi-Fi, use `python3 preview_ui.py --host 0.0.0.0 --port 8011` and your laptop’s LAN IP.
+
+The current UI includes API availability, progressive responses, Stop, Copy, timestamps, responsive bubbles and a fixed composer/footer. The local service uses lexical matching against 25 dated FAQ entries. It is **not the trained DistilBERT/PyTorch pipeline**. See [Eche’s handoff](documentation/eche/ECHE_HANDOFF.md) for screenshots, tests and remaining integration work.
+
+## Planned team pipeline
 
 Every message goes through one pipeline, and the distress check always runs before any answer is given.
 
@@ -47,7 +53,7 @@ student-affairs-chatbot/
 └── .env.example            # Copy to .env and add your API key; never commit .env
 ```
 
-## Getting started
+## Planned Flask setup (requires team implementation)
 
 ```bash
 python -m venv .venv
