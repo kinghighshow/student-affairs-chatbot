@@ -1,0 +1,226 @@
+faq_id,text,intent
+FAQ001,How can I pay my tuition fees?,fee_payment
+FAQ001,How do I make my tuition payment?,fee_payment
+FAQ001,Where can I pay my college fees?,fee_payment
+FAQ001,Can I pay tuition using my credit card?,fee_payment
+FAQ001,How do I send my fees through online banking?,fee_payment
+FAQ001,What payment methods does Conestoga accept?,fee_payment
+FAQ001,Can international students pay through Flywire?,fee_payment
+FAQ001,Which account number do I use when paying my tuition?,fee_payment
+FAQ001,What's the fastest way to pay my program fees?,fee_payment
+FAQ002,Can I request a payment extension or use a payment schedule?,payment_schedule
+FAQ002,Can I get more time to pay my tuition?,payment_schedule
+FAQ002,Is there an installment plan for college fees?,payment_schedule
+FAQ002,Can I pay half of my tuition now and the rest later?,payment_schedule
+FAQ002,How do I sign up for the Payment Schedule?,payment_schedule
+FAQ002,Am I eligible for a tuition payment plan in Level 2?,payment_schedule
+FAQ002,Does it cost anything to join the Payment Schedule?,payment_schedule
+FAQ002,Can first-term students arrange split tuition payments?,payment_schedule
+FAQ002,Is it possible to extend my fee payment deadline?,payment_schedule
+FAQ003,"Why has my payment not appeared, and how can I obtain a receipt?",payment_status
+FAQ003,I paid my fees but the payment isn't showing up.,payment_status
+FAQ003,How long does it take for tuition payments to be posted?,payment_status
+FAQ003,Where can I download my tuition payment receipt?,payment_status
+FAQ003,Can someone confirm whether my payment was received?,payment_status
+FAQ003,My bank processed the payment but the portal hasn't updated.,payment_status
+FAQ003,Why is my tuition payment still not reflected in my account?,payment_status
+FAQ003,Where can Level 1 international students find their payment confirmation letter?,payment_status
+FAQ003,How can I check if the college received my fees?,payment_status
+FAQ004,How can I check how much tuition I still owe?,fee_balance
+FAQ004,Where can I check my outstanding tuition balance?,fee_balance
+FAQ004,How much money do I still owe the college?,fee_balance
+FAQ004,How do I find the amount due for my current semester?,fee_balance
+FAQ004,Where is my remaining fee balance displayed?,fee_balance
+FAQ004,Does my total amount due include future semesters?,fee_balance
+FAQ004,How can I calculate the fees I owe for this term?,fee_balance
+FAQ004,I want to see how much tuition I have left to pay.,fee_balance
+FAQ004,How do I separate my current tuition balance from future charges?,fee_balance
+FAQ005,Who is eligible for full-time OSAP?,osap_eligibility
+FAQ005,Can full-time students qualify for OSAP?,osap_eligibility
+FAQ005,What are the eligibility requirements for full-time OSAP?,osap_eligibility
+FAQ005,Am I eligible for OSAP if I study full-time?,osap_eligibility
+FAQ005,Who qualifies for full-time Ontario student assistance?,osap_eligibility
+FAQ005,Where can I find the full-time OSAP requirements?,osap_eligibility
+FAQ005,How do I know whether I qualify for full-time OSAP funding?,osap_eligibility
+FAQ005,Is OSAP available to students with a full-time course load?,osap_eligibility
+FAQ005,What conditions must full-time students meet to receive OSAP?,osap_eligibility
+FAQ006,Can I apply for OSAP as a part-time student?,osap_eligibility
+FAQ006,Is OSAP available for part-time students?,osap_eligibility
+FAQ006,Can I receive OSAP funding while studying part-time?,osap_eligibility
+FAQ006,Do part-time college students qualify for OSAP?,osap_eligibility
+FAQ006,Where can I check the part-time OSAP eligibility requirements?,osap_eligibility
+FAQ006,I'm studying part-time. Can I still get OSAP?,osap_eligibility
+FAQ006,Can students with a part-time course load apply for OSAP?,osap_eligibility
+FAQ006,Is there OSAP funding for part-time studies?,osap_eligibility
+FAQ006,What are the requirements for part-time OSAP assistance?,osap_eligibility
+FAQ007,How do I apply for OSAP?,osap_application
+FAQ007,Where do I submit an OSAP application?,osap_application
+FAQ007,What's the process for applying for OSAP?,osap_application
+FAQ007,How can I start an OSAP application online?,osap_application
+FAQ007,Where is the Ontario student aid application?,osap_application
+FAQ007,How do I request OSAP funding for the upcoming school year?,osap_application
+FAQ007,When does the new OSAP application usually become available?,osap_application
+FAQ007,I'm applying for OSAP for the first time. Where do I start?,osap_application
+FAQ007,What website should I use to submit my OSAP application?,osap_application
+FAQ008,What should I do after submitting my OSAP application?,osap_documents
+FAQ008,I've submitted my OSAP application. What happens next?,osap_documents
+FAQ008,Where can I upload my OSAP supporting documents?,osap_documents
+FAQ008,What do I need to do after applying for OSAP?,osap_documents
+FAQ008,How do I submit the documents requested by OSAP?,osap_documents
+FAQ008,My OSAP account is asking for paperwork. Where do I send it?,osap_documents
+FAQ008,Should I check my OSAP account for additional requirements?,osap_documents
+FAQ008,What are the next steps after completing the OSAP application?,osap_documents
+FAQ008,How do I provide additional documents for my OSAP application?,osap_documents
+FAQ009,How do I complete the MSFAA for OSAP?,osap_msfaa
+FAQ009,Where do I sign my MSFAA?,osap_msfaa
+FAQ009,How can I complete my OSAP loan agreement?,osap_msfaa
+FAQ009,What do I do with my 10-digit MSFAA number?,osap_msfaa
+FAQ009,Do I need to register with the NSLSC for my student loan agreement?,osap_msfaa
+FAQ009,What is the Master Student Financial Assistance Agreement?,osap_msfaa
+FAQ009,Will my OSAP funding be released before I finish my MSFAA?,osap_msfaa
+FAQ009,Do I have to complete the MSFAA every time I apply?,osap_msfaa
+FAQ009,I received an NSLSC email. How do I finish my loan agreement?,osap_msfaa
+FAQ010,What are the OSAP application and document deadlines?,osap_deadline
+FAQ010,What's the deadline to apply for OSAP?,osap_deadline
+FAQ010,When do my OSAP supporting documents have to be submitted?,osap_deadline
+FAQ010,How late can I submit my OSAP application?,osap_deadline
+FAQ010,Is there a deadline for submitting an OSAP appeal?,osap_deadline
+FAQ010,How many days before my studies end must I apply for OSAP?,osap_deadline
+FAQ010,Can I submit OSAP documents after the deadline?,osap_deadline
+FAQ010,When is the last day to apply for student financial assistance through OSAP?,osap_deadline
+FAQ010,What are the submission deadlines for OSAP paperwork?,osap_deadline
+FAQ011,Do I need to reapply for OSAP every year?,osap_application
+FAQ011,Do I have to apply for OSAP again next year?,osap_application
+FAQ011,Does my OSAP application automatically renew?,osap_application
+FAQ011,Must I submit a new OSAP application every academic year?,osap_application
+FAQ011,I received OSAP last year. Do I need to apply again?,osap_application
+FAQ011,Is one OSAP application enough for my entire program?,osap_application
+FAQ011,Do returning students need to renew their OSAP application?,osap_application
+FAQ011,Will last year's OSAP application cover another academic year?,osap_application
+FAQ011,How often do I need to reapply for OSAP funding?,osap_application
+FAQ012,"How long does OSAP processing take, and how can I check my status?",osap_status
+FAQ012,How long does it usually take to process OSAP?,osap_status
+FAQ012,Where can I track the progress of my OSAP application?,osap_status
+FAQ012,How do I find out whether my OSAP application has been processed?,osap_status
+FAQ012,I've applied for OSAP. How long might I have to wait?,osap_status
+FAQ012,Where is the status check for my OSAP application?,osap_status
+FAQ012,How early should I apply to receive my OSAP funding on time?,osap_status
+FAQ012,Can I see the progress of my student aid application online?,osap_status
+FAQ012,What's the usual waiting time for OSAP processing?,osap_status
+FAQ013,Do I need to pay a tuition deposit if I am applying for OSAP?,osap_tuition_deposit
+FAQ013,Do OSAP students still have to pay a tuition deposit?,osap_tuition_deposit
+FAQ013,Can I skip the tuition deposit if I'm applying for OSAP?,osap_tuition_deposit
+FAQ013,Is the college deposit mandatory even if I receive OSAP?,osap_tuition_deposit
+FAQ013,Do I need to pay my program deposit before receiving OSAP?,osap_tuition_deposit
+FAQ013,Is the tuition deposit refundable for OSAP applicants?,osap_tuition_deposit
+FAQ013,Does applying for OSAP remove the deposit requirement?,osap_tuition_deposit
+FAQ013,Do returning OSAP students have to pay an annual deposit?,osap_tuition_deposit
+FAQ013,I'm waiting for OSAP. Do I still need to secure my program with a deposit?,osap_tuition_deposit
+FAQ014,Can my tuition payment be deferred if I receive OSAP?,osap_fee_deferral
+FAQ014,Does OSAP defer my tuition fees?,osap_fee_deferral
+FAQ014,What happens to my tuition due date if OSAP covers my fees?,osap_fee_deferral
+FAQ014,What requirements must I complete for OSAP tuition deferral?,osap_fee_deferral
+FAQ014,Will OSAP pay the college directly for my tuition?,osap_fee_deferral
+FAQ014,What if my OSAP funding doesn't cover all my tuition?,osap_fee_deferral
+FAQ014,Why isn't OSAP showing as the payer on my Student Portal?,osap_fee_deferral
+FAQ014,Can I postpone the portion of my tuition covered by approved OSAP funding?,osap_fee_deferral
+FAQ014,Where does the remaining OSAP funding go after tuition is paid?,osap_fee_deferral
+FAQ015,"How do I apply for scholarships, awards and bursaries?",student_awards
+FAQ015,Where can I apply for college scholarships?,student_awards
+FAQ015,How do I submit an application for student bursaries?,student_awards
+FAQ015,When does the Conestoga awards application open?,student_awards
+FAQ015,Can students on co-op apply for the general awards?,student_awards
+FAQ015,Do I need to apply for scholarships and awards each semester?,student_awards
+FAQ015,Where are the award applications in the Student Portal?,student_awards
+FAQ015,How long is the student awards application open?,student_awards
+FAQ015,Who can apply for Conestoga scholarships and bursaries?,student_awards
+FAQ016,Can someone else access my student information on my behalf?,privacy_consent
+FAQ016,Can my parents access my college records?,privacy_consent
+FAQ016,How do I authorize someone to speak to the college for me?,privacy_consent
+FAQ016,Can the college share my financial information with my guardian?,privacy_consent
+FAQ016,Do I need to provide consent before someone accesses my student records?,privacy_consent
+FAQ016,Where can I find the form to release my personal information?,privacy_consent
+FAQ016,Can my education agent receive information about my account?,privacy_consent
+FAQ016,How do I give another person permission to view my academic information?,privacy_consent
+FAQ016,Will the college discuss my personal records without my permission?,privacy_consent
+FAQ017,What should I do if I cannot log in to the Student Portal?,portal_access
+FAQ017,I can't log in to my Student Portal.,portal_access
+FAQ017,My college account is locked. What should I do?,portal_access
+FAQ017,Who can help me with Student Portal login issues?,portal_access
+FAQ017,I'm having problems with multi-factor authentication.,portal_access
+FAQ017,How do I get IT support for my student account?,portal_access
+FAQ017,I can't sign in to access the online student forms.,portal_access
+FAQ017,My Student Portal credentials aren't working.,portal_access
+FAQ017,Where can I get help unlocking my college account?,portal_access
+FAQ018,How do I request a refund?,refund_request
+FAQ018,How can I get a refund for my tuition fees?,refund_request
+FAQ018,Where do I submit a refund request?,refund_request
+FAQ018,How long does a college refund take to process?,refund_request
+FAQ018,Can I request my fees back through the Student Portal?,refund_request
+FAQ018,What do I need to do before requesting a refund after withdrawal?,refund_request
+FAQ018,I submitted a refund request. How long should I wait?,refund_request
+FAQ018,Should I submit another refund form if I'm still waiting?,refund_request
+FAQ018,Where can I find information about requesting a tuition refund?,refund_request
+FAQ019,"Why can't I see my timetable, and how do I access it?",timetable_access
+FAQ019,Why is my class timetable not showing up?,timetable_access
+FAQ019,Where can I view my weekly class schedule?,timetable_access
+FAQ019,I paid my fees but still can't see my timetable.,timetable_access
+FAQ019,Do I need to upload my ONE Card photo to get my timetable?,timetable_access
+FAQ019,How do I open my timetable in the Student Portal?,timetable_access
+FAQ019,My browser won't open my class schedule. What should I check?,timetable_access
+FAQ019,How do I select the correct semester in my timetable?,timetable_access
+FAQ019,What registration requirements do I need to complete before seeing my schedule?,timetable_access
+FAQ020,How do I register for an elective course?,elective_registration
+FAQ020,Where do I register for my elective?,elective_registration
+FAQ020,How can I select an elective course?,elective_registration
+FAQ020,Which part of the Student Portal lets me choose electives?,elective_registration
+FAQ020,I need to pick an elective for this semester. How do I do that?,elective_registration
+FAQ020,Where is the Choose Elective option?,elective_registration
+FAQ020,How do I enrol in an optional elective class?,elective_registration
+FAQ020,Can I register for my elective through the Student Portal?,elective_registration
+FAQ020,What's the procedure for choosing my program elective?,elective_registration
+FAQ021,How do I change my block or add or drop a course?,course_change
+FAQ021,How can I change my course block?,course_change
+FAQ021,Where do I submit a request to drop a class?,course_change
+FAQ021,I want to change one of my registered courses.,course_change
+FAQ021,What form do I need to switch course blocks?,course_change
+FAQ021,Can I add a course through the My Courses tab?,course_change
+FAQ021,How do I request a course change if the portal won't let me?,course_change
+FAQ021,What's the process for adding or dropping classes?,course_change
+FAQ021,Where can I find the Course Change Request Form?,course_change
+FAQ022,How do I pay for a course on held enrolment?,held_enrolment
+FAQ022,Where do I pay for a held course?,held_enrolment
+FAQ022,How do I complete payment for held enrolment?,held_enrolment
+FAQ022,How long do I have to pay before my course hold expires?,held_enrolment
+FAQ022,My course is on hold pending payment. What do I do?,held_enrolment
+FAQ022,Where is the Payment for Held Courses option?,held_enrolment
+FAQ022,What happens if I don't pay for my held course on time?,held_enrolment
+FAQ022,Can I pay for a reserved course through the Student Portal?,held_enrolment
+FAQ022,How do I submit the payment needed to secure my held enrolment?,held_enrolment
+FAQ023,How do I withdraw from my program?,program_withdrawal
+FAQ023,How do I officially leave my academic program?,program_withdrawal
+FAQ023,Where can I find the program Withdrawal Form?,program_withdrawal
+FAQ023,What's the procedure for withdrawing from college?,program_withdrawal
+FAQ023,I want to discontinue my program. Which form should I complete?,program_withdrawal
+FAQ023,Can I withdraw from my program through the Student Portal?,program_withdrawal
+FAQ023,How do I submit a formal program withdrawal?,program_withdrawal
+FAQ023,What steps do I need to follow to withdraw from my studies?,program_withdrawal
+FAQ023,Where in the portal do I submit my program withdrawal request?,program_withdrawal
+FAQ024,Where can I find and access student forms?,student_forms
+FAQ024,Where are the digital forms in the Student Portal?,student_forms
+FAQ024,What student forms are available online?,student_forms
+FAQ024,Where can I find the My Forms section?,student_forms
+FAQ024,How do I access the request for a transcript form?,student_forms
+FAQ024,Where can I find the student letter request form?,student_forms
+FAQ024,Are supplemental request forms available through the portal?,student_forms
+FAQ024,Where is the co-op program transfer application form?,student_forms
+FAQ024,Which section of the portal contains administrative forms?,student_forms
+FAQ025,Where can I find important academic dates and deadlines?,academic_dates
+FAQ025,Where can I check important dates for this semester?,academic_dates
+FAQ025,How do I find the deadline to change my courses?,academic_dates
+FAQ025,Where is the college's academic dates page?,academic_dates
+FAQ025,Where can I check the tuition refund deadline?,academic_dates
+FAQ025,How do I find the last day to add a class?,academic_dates
+FAQ025,Where are the official academic deadlines published?,academic_dates
+FAQ025,Which college webpage lists important dates for returning students?,academic_dates
+FAQ025,How can I check the academic deadlines for my current term?,academic_dates
