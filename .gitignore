@@ -39,3 +39,6 @@ logs/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Evaluation outputs (regenerate with python -m src.evaluate)
+results/

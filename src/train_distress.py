@@ -1,1 +1,64 @@
-"""Trains the distress classifier used by the off-ramp (owner: Sultan, data by Antonio)."""
+"""Trains the distress classifier: DistilBERT embeddings with a PyTorch binary head (owner: Sultan).
+
+Usage (from the project root):  python -m src.train_distress
+
+Trained on Antonio's distress_train.csv (label 1 = needs a human advisor). At
+run time the bot escalates when EITHER the classifier fires OR a phrase from
+distress_keywords.txt appears, so the keyword list is a safety net for the
+model and the model catches indirect wording the list misses.
+
+Missing a student in distress is worse than an unnecessary advisor link, so the
+threshold is set below 0.5 to favour recall.
+"""
+import csv
+import json
+
+import numpy as np
+import torch
+from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
+from sklearn.model_selection import StratifiedKFold
+
+from src.inference import DATA_DIR, DISTRESS_PATH, MODEL_DIR, DistressHead, Embedder
+from src.training_utils import SEED, set_seed, train_head
+
+THRESHOLD = 0.4
+
+
+def main():
+    set_seed()
+    with (DATA_DIR / "distress_train.csv").open(newline="", encoding="utf-8-sig") as f:
+        rows = [(r["text"], int(r["label"])) for r in csv.DictReader(f)]
+    texts = [t for t, _ in rows]
+    y = torch.tensor([l for _, l in rows], dtype=torch.float)
+    print(f"{len(rows)} examples, {int(y.sum())} distress / {int(len(y) - y.sum())} not")
+
+    print("Embedding with DistilBERT ...")
+    x = Embedder().embed(texts)
+
+    probs = np.zeros(len(y))
+    for fold, (tr, te) in enumerate(StratifiedKFold(5, shuffle=True, random_state=SEED).split(x, y)):
+        set_seed(SEED + fold)
+        head = DistressHead()
+        train_head(head, x[tr], y[tr], torch.nn.BCEWithLogitsLoss(), epochs=200)
+        with torch.no_grad():
+            probs[te] = torch.sigmoid(head(x[te])).numpy()
+
+    pred = (probs >= THRESHOLD).astype(int)
+    m = {"cv_accuracy": accuracy_score(y, pred), "cv_precision": precision_score(y, pred),
+         "cv_recall": recall_score(y, pred), "cv_f1": f1_score(y, pred)}
+    m = {k: round(v, 4) for k, v in m.items()}
+    print("5-fold CV (model only, no keywords): " + ", ".join(f"{k[3:]} {v:.3f}" for k, v in m.items()))
+
+    set_seed()
+    head = DistressHead()
+    loss = train_head(head, x, y, torch.nn.BCEWithLogitsLoss(), epochs=200)
+    print(f"Final training loss {loss:.4f}")
+
+    MODEL_DIR.mkdir(exist_ok=True)
+    torch.save({"state_dict": head.state_dict(), "threshold": THRESHOLD}, DISTRESS_PATH)
+    (MODEL_DIR / "distress_metrics.json").write_text(json.dumps(dict(m, threshold=THRESHOLD, rows=len(rows)), indent=2))
+    print(f"Saved {DISTRESS_PATH.relative_to(MODEL_DIR.parent)}")
+
+
+if __name__ == "__main__":
+    main()
