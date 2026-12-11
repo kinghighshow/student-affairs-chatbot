@@ -55,4 +55,4 @@ Remaining work: trained model integration/evaluation, production hosting with HT
 
 `static/index.html`, `static/css/style.css`, `static/js/chat.js`, `static/js/chat-core.js`, `static/js/api-status.js`, `static/js/config.js`, `preview_ui.py`, `src/faq_service.py`.
 
-I kept my changes local; I did not publish or push them.
+I prepared the interface, screenshots and documentation for team review and integration.
