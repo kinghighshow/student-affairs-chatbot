@@ -1,0 +1,195 @@
+faq_id,intent,question,answer,source_document,source_page,source_url
+FAQ001,fee_payment,How can I pay my tuition fees?,"You can pay your tuition fees using one of the following methods:
+
+1. Student Portal: Go to Financial > Program Fees Payment to pay by credit card. The FAQ identifies this as the fastest payment method.
+2. Online banking: Add Conestoga College as a payee and use your Student ID as the account number.
+3. International payments: Use Flywire or Convera. Payment information is available under International > Apply to Conestoga > Fees and payment > Payment options on the college website.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",Student_Fees_FAQ_Winter_2024.pdf; RO_FAQ_Winter_2024.pdf,1; 3,https://www.conestogac.on.ca/admissions/tuitionfee/payment.jsp
+FAQ002,payment_schedule,Can I request a payment extension or use a payment schedule?,"The supplied FAQs state that payment extensions and installment plans are not offered. However, a separate Payment Schedule option is available to eligible students in Level 2 or higher. It is not available to Level 1 students or students with an offer letter.
+
+Under this schedule, 50% of the fees must be paid by the payment due date and the remaining 50% three days before classes begin.
+
+The documented enrollment charge for the Payment Schedule is $200, with an additional $150 late fee if it is added after the payment due date. The Registrar FAQ also states that the option is available only until the week before classes begin.
+
+To opt in:
+1. Confirm your invoice in the Student Portal.
+2. Pay 50% of your current invoice due, not your full total due.
+3. Once the payment has been received, go to Financial > My Invoices and select the Payment Schedule option.
+
+Confirm current eligibility, charges and deadlines with Student Fees before making payment arrangements.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",Student_Fees_FAQ_Winter_2024.pdf; RO_FAQ_Winter_2024.pdf,1; 3,mailto:StudentFees@conestogac.on.ca
+FAQ003,payment_status,"Why has my payment not appeared, and how can I obtain a receipt?","Payments may take 3–5 business days to be processed and appear on your student account.
+
+Once your payment has been posted, you can view your payment information and access a receipt in the Student Portal under the Financial tab.
+
+Level 1 international students can also find a Confirmation Letter in the OCAS Portal.
+
+This chatbot cannot access your account or confirm an individual payment. Contact Student Fees if you require further assistance.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",Student_Fees_FAQ_Winter_2024.pdf; RO_FAQ_Winter_2024.pdf,1; 3,mailto:StudentFees@conestogac.on.ca
+FAQ004,fee_balance,How can I check how much tuition I still owe?,"To review your outstanding tuition balance, log in to the Student Portal and open the Financial tab.
+
+The Winter 2024 FAQ explains that the balance for the current term can be calculated by subtracting future-term billing from the Total Due amount.
+
+For the historical Winter 2024 example, this was Total Due minus Spring 2024 billing.
+
+Outstanding fees may prevent your timetable from being released. Check your current invoice and billing period in the Student Portal. This chatbot cannot determine your personal account balance.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",Student_Fees_FAQ_Winter_2024.pdf; RO_FAQ_Winter_2024.pdf,1; 4,https://studentportal.conestogac.on.ca/StudentPortal/Default.aspx
+FAQ005,osap_eligibility,Who is eligible for full-time OSAP?,"Full-time students may be eligible for the Ontario Student Assistance Program (OSAP) if they meet the applicable eligibility criteria.
+
+Review the official OSAP eligibility requirements through Student Financial Services to determine which criteria apply to your circumstances. This chatbot cannot determine or guarantee your individual eligibility.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,1,https://www.conestogac.on.ca/financial-services/osap/osap-eligibility
+FAQ006,osap_eligibility,Can I apply for OSAP as a part-time student?,"Yes. Part-time students may be eligible for part-time OSAP if they meet the applicable eligibility criteria.
+
+Review the part-time funding requirements through Student Financial Services before applying. Eligibility depends on your individual circumstances.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,1,https://www.conestogac.on.ca/financial-services/osap/osap-eligibility
+FAQ007,osap_application,How do I apply for OSAP?,"You must apply for OSAP online. The supplied FAQ states that the application is usually released in mid-spring for the upcoming academic year.
+
+Follow the official Ontario OSAP application instructions and apply as early as possible.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,1,https://www.ontario.ca/page/how-apply-osap
+FAQ008,osap_documents,What should I do after submitting my OSAP application?,"After completing your OSAP application, check your account for any required supporting documents and submit them without delay.
+
+Required documents can be uploaded directly through the OSAP portal. Continue checking your OSAP account for communications and additional requirements while your application is being processed.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,1,https://www.ontario.ca/page/how-apply-osap
+FAQ009,osap_msfaa,How do I complete the MSFAA for OSAP?,"The Master Student Financial Assistance Agreement (MSFAA) is your OSAP loan agreement.
+
+After applying for OSAP, the FAQ explains that you will receive a welcome email from the National Student Loans Service Centre (NSLSC), containing your 10-digit MSFAA number.
+
+Visit the NSLSC website to register and complete the agreement. The FAQ states that OSAP funding cannot be released until the MSFAA is complete and that it is normally completed when applying for OSAP for the first time.
+
+Follow the requirements displayed in your current OSAP and NSLSC accounts.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,1,https://www.csnpe-nslsc.canada.ca/en/home
+FAQ010,osap_deadline,What are the OSAP application and document deadlines?,"According to the supplied Registrar FAQ:
+
+- The OSAP application deadline is 60 days before the end of your study period.
+- Supporting documents and appeal documentation must be submitted 40 days before the end of your study period.
+
+The FAQ states that late submissions cannot be accepted. Apply early to allow sufficient time for supporting documents to be completed and approved.
+
+Verify the deadlines applicable to your current study period through the official OSAP service.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,"1, 2",https://www.ontario.ca/page/how-apply-osap
+FAQ011,osap_application,Do I need to reapply for OSAP every year?,"Yes. The supplied FAQ states that you must reapply for OSAP each year that you require financial assistance.
+
+The application is updated annually and is normally published in the spring for the upcoming September-to-August academic year.
+
+Check the official OSAP application information for the relevant application period.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,2,https://www.ontario.ca/page/how-apply-osap
+FAQ012,osap_status,"How long does OSAP processing take, and how can I check my status?","The supplied Registrar FAQ estimates that the OSAP process can take 6–8 weeks. It recommends applying at least eight weeks before your study term begins to help receive funding as early as possible.
+
+To check your application, log in to your OSAP online account and select the Check Status option.
+
+Processing times may vary, and this chatbot cannot access your application or guarantee a funding date.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,2,https://www.conestogac.on.ca/financial-services/index
+FAQ013,osap_tuition_deposit,Do I need to pay a tuition deposit if I am applying for OSAP?,"Yes. According to the supplied FAQ, all students are required to pay a non-refundable tuition deposit each academic year to secure their place in a program, including students applying for OSAP.
+
+Review the official Student Fee Invoices and Payment information for your current deposit requirements and deadlines.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,2,https://www.conestogac.on.ca/admissions/tuitionfee/payment.jsp
+FAQ014,osap_fee_deferral,Can my tuition payment be deferred if I receive OSAP?,"The supplied FAQ states that the portion of tuition covered by approved OSAP funding may be deferred.
+
+Your Student Portal may show OSAP as the payer for some or all of your tuition, based on your individual assessment, when the following conditions have been completed:
+
+1. Your tuition deposit has been paid.
+2. You have an approved ONE Card photo on file.
+3. Your OSAP application is complete and an assessment appears on your account.
+
+OSAP sends the tuition portion directly to the college, with any remaining funding sent to your bank account. If your OSAP funding does not cover all tuition costs, you are responsible for the outstanding amount.
+
+Confirm your individual funding and payment arrangements with Student Financial Services.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,2,https://www.conestogac.on.ca/financial-services/osap/osap-release
+FAQ015,student_awards,"How do I apply for scholarships, awards and bursaries?","Conestoga offers scholarships, awards and bursaries to eligible students. The supplied FAQ reports more than 400 awards annually.
+
+According to that FAQ, the awards application is available to students who are currently registered in a term and are not on co-op. Eligible students must apply each term to be considered for awards whose requirements they meet.
+
+The application is available through the Student Portal, beginning in the third week of the term and remaining open for three weeks under the documented schedule.
+
+Check the current awards application information for eligibility and application dates.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,2,https://www.conestogac.on.ca/financial-services/awards/generalapplication
+FAQ016,privacy_consent,Can someone else access my student information on my behalf?,"The college can discuss general processes and procedures with parents, guardians, agents and other individuals. However, your personal academic and financial information cannot be disclosed to another person without your written permission.
+
+To authorize a designated individual to receive your information, complete the Consent for Release of Personal Information form and email it to ClientServices@conestogac.on.ca.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,3,https://www-assets.conestogac.on.ca/documents/www/admissions/student-forms/consent-for-release-of-personal-information.pdf
+FAQ017,portal_access,What should I do if I cannot log in to the Student Portal?,"If you cannot log in to the Student Portal or access its forms, visit Conestoga's IT Support website.
+
+The website provides assistance with login credentials, multi-factor authentication and unlocking your account.
+
+If the problem continues, contact the IT Service Desk at ITSDesk@conestogac.on.ca.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,3,https://it.conestogac.on.ca/support/student
+FAQ018,refund_request,How do I request a refund?,"To request a refund, log in to the Student Portal and navigate to Services > My Forms. Complete the refund request form.
+
+If you are withdrawing from your program, you must complete a Withdrawal Form before submitting your refund request.
+
+The supplied FAQ states that refund requests can take up to ten weeks to process and advises students not to submit duplicate refund requests during this period.
+
+Review the official Refunds and Withdrawals policy for current requirements and refund eligibility.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,4,https://www.conestogac.on.ca/admissions/paying-your-fees/refunds-withdrawals
+FAQ019,timetable_access,"Why can't I see my timetable, and how do I access it?","If your timetable is missing, check that you have completed the necessary registration requirements:
+
+1. Pay any outstanding tuition fees through the Financial tab of the Student Portal.
+2. Upload your ONE Card student photo through the Student Portal.
+3. If you are an international student, upload the required information and documents through the International Portal.
+
+Once registration is complete and your timetable has been released, open the Student Portal > Calendar and select the appropriate academic session and week.
+
+Ensure your browser allows pop-ups from the Student Portal, because the timetable may open in a separate window. Monitor your timetable regularly for changes.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,"4, 5, 6",https://studentportal.conestogac.on.ca/StudentPortal/Default.aspx
+FAQ020,elective_registration,How do I register for an elective course?,"To register for an elective, log in to the Student Portal and navigate to My Courses > Add Course/Choose Elective.
+
+Use the available options to select and register for your elective course.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,5,https://studentportal.conestogac.on.ca/StudentPortal/Default.aspx
+FAQ021,course_change,How do I change my block or add or drop a course?,"To change your course block or add or drop a course, first check the My Courses tab in the Student Portal.
+
+If you cannot make the change yourself, navigate to Services > My Forms and complete the digital Course Change Request Form.
+
+Check the current academic deadlines before requesting a course change.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,5,https://studentportal.conestogac.on.ca/StudentPortal/Default.aspx
+FAQ022,held_enrolment,How do I pay for a course on held enrolment?,"To pay for a course on held enrolment, log in to the Student Portal and navigate to Financial > Payment for Held Courses.
+
+The supplied FAQ states that payment must be completed within 72 hours or the course hold will expire. Confirm the deadline applicable to your current enrolment.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,5,https://studentportal.conestogac.on.ca/StudentPortal/Default.aspx
+FAQ023,program_withdrawal,How do I withdraw from my program?,"To formally withdraw from your program, log in to the Student Portal and navigate to Services > My Forms. Complete the digital Withdrawal Form.
+
+Review the college's official Refunds and Withdrawals information before submitting your request, particularly if you are seeking a tuition refund.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,5,https://www.conestogac.on.ca/admissions/paying-your-fees/refunds-withdrawals
+FAQ024,student_forms,Where can I find and access student forms?,"Digital student forms are available through the Student Portal under Services > My Forms.
+
+The supplied Registrar FAQ lists the following forms:
+
+- Consent for Release of Personal Information
+- Co-op Program Transfer Application
+- Course Change Request Form
+- Request for a Letter
+- Request for Refund
+- Request for Transcript
+- Supplemental Request Form
+- Withdrawal Form
+
+Check the Student Portal for the forms currently available to you.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,5,https://studentportal.conestogac.on.ca/StudentPortal/Default.aspx
+FAQ025,academic_dates,Where can I find important academic dates and deadlines?,"Important academic dates, including the last day to add or change a course and the refund deadline, are available through Conestoga's returning students webpage identified in the Registrar FAQ.
+
+Check the information for your current academic session, as deadlines may vary between terms.
+
+Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,5,https://www.conestogac.on.ca/current-students/returning-students

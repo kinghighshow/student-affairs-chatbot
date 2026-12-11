@@ -24,3 +24,6 @@ openai>=1.30
 
 # Testing
 pytest>=8.0
+
+# Jupyter notebook development
+ipykernel
