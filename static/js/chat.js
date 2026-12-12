@@ -204,8 +204,9 @@
     const progressive = !reducedMotion() && !data.escalate;
     const article = appendMessage('assistant', data.reply, data.sources, progressive);
     if (data.escalate) {
-      $('escalation').hidden = false;
       $('advisor-link').href = data.advisorUrl;
+      $('escalation-link').href = data.advisorUrl;
+      openDialog($('escalation'));
     }
     if (!progressive) return;
     const bubble = article.querySelector('.bubble');
@@ -308,7 +309,7 @@
     $('conversation-icon').src = 'assets/figma/empty-chat.svg';
     input.placeholder = 'Ask your question...';
     document.querySelector('.advisor-icon').src = 'assets/figma/advisor.svg';
-    $('escalation').hidden = true;
+    if ($('escalation').open) $('escalation').close();
     $('error-panel').hidden = true;
     $('advisor-link').href = safeUrl(config.advisorUrl);
     lastFailed = null;

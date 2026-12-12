@@ -4,8 +4,9 @@ Pipeline for every message (the order matters for safety):
 1. Distress check: keyword list OR distress classifier -> escalate to an advisor.
    This runs first, so an FAQ answer is never shown to a student in distress.
 2. Small talk (hello, thanks) and explicit requests for an advisor.
-3. Intent classifier -> the FAQ answer from faq_kb.csv with its source.
-4. Off-ramp: if the classifier is not confident enough, say so honestly and
+3. Clarify broad registration questions before selecting a specific FAQ.
+4. Intent classifier -> the FAQ answer from faq_kb.csv with its source.
+5. Off-ramp: if the classifier is not confident enough, say so honestly and
    point to an advisor instead of guessing.
 
 The response follows Eche's contract (documentation/eche/API_CONTRACT.md) and
@@ -24,8 +25,20 @@ ESCALATION_REPLY = ("Thank you for telling me. You don't have to deal with this 
 FALLBACK_REPLY = ("I couldn't confidently match that to the student affairs FAQs I know. "
                   "I can help with tuition payments, OSAP, awards, refunds, registration and portal access. "
                   "For anything else or your personal situation, use Talk to an advisor.")
+REGISTRATION_CLARIFICATION = (
+    "Do you mean registering for an elective, changing a course, or accessing your timetable? "
+    "Please tell me which one so I can find the right FAQ."
+)
+# Match broad questions only; keep specific registration topics with the model.
+BROAD_REGISTRATION = re.compile(
+    r"(?:how (?:do|can|should) i (?:register|enrol|enroll)|"
+    r"(?:i (?:want|need) to |help me )?(?:register|enrol|enroll)|"
+    r"(?:help (?:me )?with |i need help with )?registration)"
+    r"(?: please)?"
+)
 GREETINGS = {"hi", "hello", "hey", "good morning", "good afternoon", "good evening"}
 THANKS = {"thanks", "thank you", "thank you very much", "thx", "ty"}
+ACKNOWLEDGEMENTS = {"sure", "ok", "okay", "alright", "all right", "got it", "understood", "sounds good", "yes", "yep", "yeah"}
 ADVISOR_WORDS = re.compile(r"\b(advisor|adviser|counsellor|counselor|talk to (a|someone|a person|a human))\b")
 
 
@@ -54,9 +67,14 @@ class ChatBot:
                                     "registration and portal access. What would you like to know?", kind="greeting")
         if short in THANKS:
             return dict(base, reply="You're welcome! Ask me anything else about student affairs.", kind="thanks")
+        if short in ACKNOWLEDGEMENTS:
+            return dict(base, reply="Of course! Let me know what else you'd like help with.", kind="acknowledgement")
         if ADVISOR_WORDS.search(message.lower()):
             return dict(base, reply="A Student Success Advisor can help. Use the advisor button to reach them.",
                         escalate=True, advisor_url=ADVISOR_URL, kind="advisor_request")
+
+        if BROAD_REGISTRATION.fullmatch(" ".join(short.split())):
+            return dict(base, reply=REGISTRATION_CLARIFICATION, kind="clarification")
 
         if pred["intent_confidence"] < self.predictor.intent_threshold:
             return dict(base, reply=FALLBACK_REPLY)
