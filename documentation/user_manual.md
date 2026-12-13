@@ -31,9 +31,11 @@ It is a student proof of concept, not an official Conestoga College service.
 |---|---|
 | A question covered by the FAQs ("How do I pay my tuition?") | Gives the official answer with its source |
 | A question it cannot match with confidence | Says it is not sure, lists what it can help with, and points to an advisor instead of guessing |
-| "Hi" or "Thanks" | Replies briefly and invites a question |
+| A question outside the FAQ topics ("Where can I buy a parking permit?") | Says it cannot answer that, lists what it can help with, and points to an advisor |
+| A broad question like "How do I register?" | Asks whether you mean an elective, a course change or your timetable |
+| "Hi", "Thanks" or "OK" | Replies briefly and invites a question |
 | "I want to talk to an advisor" | Points you to the advisor button |
-| A message that shows distress (feeling hopeless, unsafe, not eating, thoughts of not wanting to live) | Does not answer the question. Shows a supportive message and the **Talk to an advisor** link |
+| A message that shows distress (feeling hopeless, unsafe, not eating, thoughts of not wanting to live) | Does not answer the question. Shows a supportive message and opens a window with **Find advisor support** (opens the advisor website) and **Cancel** (closes the window) |
 
 ### Talk to an advisor
 
@@ -104,16 +106,17 @@ This runs the 70 questions in `tests/test_set.csv` and saves `metrics.json`, `pr
 ### Run the tests
 
 ```bash
-python -m pytest tests/test_api.py
+python -m pytest tests/
 ```
 
 ### How a message is handled
 
 1. The page sends the message to the Flask API (`POST /chat`).
 2. **Distress check first:** the keyword list (`data/processed/distress_keywords.txt`) or the distress classifier. Each sentence is also checked on its own, so distress at the end of a normal question is still caught. If it fires, the bot escalates and gives no FAQ answer.
-3. Greetings, thanks and explicit advisor requests get short replies.
-4. The intent classifier (DistilBERT with a PyTorch head) picks one of the 23 FAQ intents, and the bot returns that official answer from `data/processed/faq_kb.csv` with its source.
-5. If the classifier's confidence is below 0.5, the bot says it is not sure instead of guessing.
+3. Greetings, thanks, acknowledgements ("OK", "got it") and explicit advisor requests get short replies.
+4. Broad registration questions ("How do I register?") get a clarifying question.
+5. The text is cleaned by `src/preprocessing.py`, then the intent classifier (DistilBERT with a PyTorch head) picks one of 26 targets: the 25 FAQ intents or `out_of_scope`. For an FAQ intent, the bot returns the official answer from `data/processed/faq_kb.csv` with its source.
+6. If the prediction is `out_of_scope`, or the classifier's confidence is below 0.5, the bot says it cannot answer instead of guessing and points to an advisor.
 
 ### Troubleshooting
 
@@ -127,9 +130,9 @@ python -m pytest tests/test_api.py
 
 ### Known limitations
 
-- Questions outside the FAQ (parking, Wi-Fi, library hours) are often matched to the closest FAQ instead of being declined: only 1 of 6 was declined in testing. Adding out-of-scope training examples is planned.
+- Questions outside the FAQ are declined 4 times out of 6 in testing; the rest get the closest FAQ (with its source link). A few clear FAQ questions are also declined. See [evaluation_report.md](evaluation_report.md).
 - FAQ content is from Winter 2024.
-- Tested with 70 questions written by the team, not with real student messages.
+- Tested with 70 questions written by the team, not with real student messages; those questions also guided the data refinement.
 - Runs locally over http; a real deployment would need HTTPS and hosting.
 
 ---
