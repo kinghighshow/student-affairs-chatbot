@@ -7,10 +7,10 @@ Is it possible to get more time to pay my tuition this term?,payment_schedule,0,
 Where do I get a receipt for the payment I made?,payment_status,0,faq
 How do I see the amount left on my student account?,fee_balance,0,faq
 Can I check my outstanding balance somewhere?,fee_balance,0,faq
-Am I allowed to get full-time OSAP if I'm taking 3 courses?,osap_eligibility,0,faq
-Can part-time students get any OSAP funding?,osap_eligibility,0,faq
+Am I allowed to get full-time OSAP if I'm taking 3 courses?,osap_full_time_eligibility,0,faq
+Can part-time students get any OSAP funding?,osap_part_time_eligibility,0,faq
 Where do I start my OSAP application?,osap_application,0,faq
-Do I have to fill out a new OSAP application for next year?,osap_application,0,faq
+Do I have to fill out a new OSAP application for next year?,osap_reapplication,0,faq
 "I submitted OSAP, what are the next steps?",osap_documents,0,faq
 "OSAP is asking me for documents after I applied, what do I do?",osap_documents,0,faq
 What is the MSFAA and how do I sign it?,osap_msfaa,0,faq

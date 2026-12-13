@@ -30,6 +30,48 @@ To evaluate the running app on Antonio's test set: `python -m src.evaluate --bac
 
 Eche's lightweight preview (`python3 preview_ui.py`, port 8010) still works without any ML libraries. It uses keyword matching instead of the trained models, and is kept as the baseline to compare against. See [Eche's handoff](documentation/eche/ECHE_HANDOFF.md).
 
+## Knowledge Base, Training Data and Preprocessing
+
+The chatbot's knowledge base is constructed from two official Conestoga College FAQ documents: Student Fees and Office of the Registrar (Winter 2024).
+
+### Dataset composition
+
+| Dataset | Records | Purpose |
+|---|---:|---|
+| `faq_kb.csv` | 25 | Source-grounded FAQ questions, answers and references |
+| `intent_train.csv` | 287 | Supervised FAQ classification and unsupported-query detection |
+
+The intent training dataset contains 241 supported questions (25 canonical questions and 216 AI-assisted paraphrases) and 46 out-of-scope examples.
+
+Each supported FAQ has a unique intent label. The classifier predicts one of 26 targets: 25 FAQ identifiers and the reserved `OUT_OF_SCOPE` target. Unsupported predictions do not retrieve a knowledge-base answer.
+
+### Data preparation
+
+The reproducible [knowledge-base notebook](notebooks/john_knowledge_base.ipynb) documents:
+
+- PDF text and hyperlink extraction.
+- FAQ consolidation and intent taxonomy development.
+- Source-grounded answer construction.
+- Synthetic training question generation.
+- Duplicate detection, lexical similarity analysis and exploratory data analysis.
+- Dataset refinement, validation and controlled CSV export.
+
+The notebook preserves the original Stage 1 datasets as local reference artifacts and generates the revised production datasets separately.
+
+### NLP preprocessing
+
+The shared preprocessing module, `src/preprocessing.py`, normalizes apostrophes and whitespace while preserving negation, punctuation, numerical values and meaningful context.
+
+It provides lowercase normalization and spaCy word-level tokenization for inspection. Production training and inference use the same cleaning function followed by DistilBERT's native subword tokenizer.
+
+Ten preprocessing tests and seven unsupported-query handling tests verify the new functionality and compatibility with the existing chatbot.
+
+### Limitations
+
+The institutional source documents contain historical Winter 2024 information and may not reflect current policies. Training questions are predominantly synthetic rather than independently collected student inquiries.
+
+The original 70-question evaluation dataset informed subsequent refinements and should therefore be treated as a development regression benchmark. A fresh independent evaluation is recommended before drawing conclusions about generalization.
+
 ## Results (11 December 2026)
 
 | | Keyword baseline (`preview_ui.py`) | Trained models (`app.py`) |

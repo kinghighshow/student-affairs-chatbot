@@ -76,7 +76,11 @@ class ChatBot:
         if BROAD_REGISTRATION.fullmatch(" ".join(short.split())):
             return dict(base, reply=REGISTRATION_CLARIFICATION, kind="clarification")
 
-        if pred["intent_confidence"] < self.predictor.intent_threshold:
+        # Reject unsupported predictions and low-confidence FAQ matches.
+        if (
+            pred["faq_id"] not in self.faqs
+            or pred["intent_confidence"] < self.predictor.intent_threshold
+        ):
             return dict(base, reply=FALLBACK_REPLY)
 
         row = self.faqs[pred["faq_id"]]

@@ -38,12 +38,12 @@ For the historical Winter 2024 example, this was Total Due minus Spring 2024 bil
 Outstanding fees may prevent your timetable from being released. Check your current invoice and billing period in the Student Portal. This chatbot cannot determine your personal account balance.
 
 Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",Student_Fees_FAQ_Winter_2024.pdf; RO_FAQ_Winter_2024.pdf,1; 4,https://studentportal.conestogac.on.ca/StudentPortal/Default.aspx
-FAQ005,osap_eligibility,Who is eligible for full-time OSAP?,"Full-time students may be eligible for the Ontario Student Assistance Program (OSAP) if they meet the applicable eligibility criteria.
+FAQ005,osap_full_time_eligibility,Who is eligible for full-time OSAP?,"Full-time students may be eligible for the Ontario Student Assistance Program (OSAP) if they meet the applicable eligibility criteria.
 
 Review the official OSAP eligibility requirements through Student Financial Services to determine which criteria apply to your circumstances. This chatbot cannot determine or guarantee your individual eligibility.
 
 Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,1,https://www.conestogac.on.ca/financial-services/osap/osap-eligibility
-FAQ006,osap_eligibility,Can I apply for OSAP as a part-time student?,"Yes. Part-time students may be eligible for part-time OSAP if they meet the applicable eligibility criteria.
+FAQ006,osap_part_time_eligibility,Can I apply for OSAP as a part-time student?,"Yes. Part-time students may be eligible for part-time OSAP if they meet the applicable eligibility criteria.
 
 Review the part-time funding requirements through Student Financial Services before applying. Eligibility depends on your individual circumstances.
 
@@ -77,7 +77,7 @@ The FAQ states that late submissions cannot be accepted. Apply early to allow su
 Verify the deadlines applicable to your current study period through the official OSAP service.
 
 Source information: Winter 2024 FAQs. Please confirm current policies and deadlines with Conestoga College.",RO_FAQ_Winter_2024.pdf,"1, 2",https://www.ontario.ca/page/how-apply-osap
-FAQ011,osap_application,Do I need to reapply for OSAP every year?,"Yes. The supplied FAQ states that you must reapply for OSAP each year that you require financial assistance.
+FAQ011,osap_reapplication,Do I need to reapply for OSAP every year?,"Yes. The supplied FAQ states that you must reapply for OSAP each year that you require financial assistance.
 
 The application is updated annually and is normally published in the spring for the upcoming September-to-August academic year.
 

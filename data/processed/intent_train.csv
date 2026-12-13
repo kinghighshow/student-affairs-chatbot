@@ -35,24 +35,27 @@ FAQ004,Does my total amount due include future semesters?,fee_balance
 FAQ004,How can I calculate the fees I owe for this term?,fee_balance
 FAQ004,I want to see how much tuition I have left to pay.,fee_balance
 FAQ004,How do I separate my current tuition balance from future charges?,fee_balance
-FAQ005,Who is eligible for full-time OSAP?,osap_eligibility
-FAQ005,Can full-time students qualify for OSAP?,osap_eligibility
-FAQ005,What are the eligibility requirements for full-time OSAP?,osap_eligibility
-FAQ005,Am I eligible for OSAP if I study full-time?,osap_eligibility
-FAQ005,Who qualifies for full-time Ontario student assistance?,osap_eligibility
-FAQ005,Where can I find the full-time OSAP requirements?,osap_eligibility
-FAQ005,How do I know whether I qualify for full-time OSAP funding?,osap_eligibility
-FAQ005,Is OSAP available to students with a full-time course load?,osap_eligibility
-FAQ005,What conditions must full-time students meet to receive OSAP?,osap_eligibility
-FAQ006,Can I apply for OSAP as a part-time student?,osap_eligibility
-FAQ006,Is OSAP available for part-time students?,osap_eligibility
-FAQ006,Can I receive OSAP funding while studying part-time?,osap_eligibility
-FAQ006,Do part-time college students qualify for OSAP?,osap_eligibility
-FAQ006,Where can I check the part-time OSAP eligibility requirements?,osap_eligibility
-FAQ006,I'm studying part-time. Can I still get OSAP?,osap_eligibility
-FAQ006,Can students with a part-time course load apply for OSAP?,osap_eligibility
-FAQ006,Is there OSAP funding for part-time studies?,osap_eligibility
-FAQ006,What are the requirements for part-time OSAP assistance?,osap_eligibility
+FAQ004,My invoice lists several charges; where is the unpaid total for this term?,fee_balance
+FAQ004,Which figure on the portal tells me what I still owe rather than what I've paid?,fee_balance
+FAQ004,How can I work out my remaining tuition after making a partial payment?,fee_balance
+FAQ005,Who is eligible for full-time OSAP?,osap_full_time_eligibility
+FAQ005,Can full-time students qualify for OSAP?,osap_full_time_eligibility
+FAQ005,What are the eligibility requirements for full-time OSAP?,osap_full_time_eligibility
+FAQ005,Am I eligible for OSAP if I study full-time?,osap_full_time_eligibility
+FAQ005,Who qualifies for full-time Ontario student assistance?,osap_full_time_eligibility
+FAQ005,Where can I find the full-time OSAP requirements?,osap_full_time_eligibility
+FAQ005,How do I know whether I qualify for full-time OSAP funding?,osap_full_time_eligibility
+FAQ005,Is OSAP available to students with a full-time course load?,osap_full_time_eligibility
+FAQ005,What conditions must full-time students meet to receive OSAP?,osap_full_time_eligibility
+FAQ006,Can I apply for OSAP as a part-time student?,osap_part_time_eligibility
+FAQ006,Is OSAP available for part-time students?,osap_part_time_eligibility
+FAQ006,Can I receive OSAP funding while studying part-time?,osap_part_time_eligibility
+FAQ006,Do part-time college students qualify for OSAP?,osap_part_time_eligibility
+FAQ006,Where can I check the part-time OSAP eligibility requirements?,osap_part_time_eligibility
+FAQ006,I'm studying part-time. Can I still get OSAP?,osap_part_time_eligibility
+FAQ006,Can students with a part-time course load apply for OSAP?,osap_part_time_eligibility
+FAQ006,Is there OSAP funding for part-time studies?,osap_part_time_eligibility
+FAQ006,What are the requirements for part-time OSAP assistance?,osap_part_time_eligibility
 FAQ007,How do I apply for OSAP?,osap_application
 FAQ007,Where do I submit an OSAP application?,osap_application
 FAQ007,What's the process for applying for OSAP?,osap_application
@@ -89,15 +92,15 @@ FAQ010,How many days before my studies end must I apply for OSAP?,osap_deadline
 FAQ010,Can I submit OSAP documents after the deadline?,osap_deadline
 FAQ010,When is the last day to apply for student financial assistance through OSAP?,osap_deadline
 FAQ010,What are the submission deadlines for OSAP paperwork?,osap_deadline
-FAQ011,Do I need to reapply for OSAP every year?,osap_application
-FAQ011,Do I have to apply for OSAP again next year?,osap_application
-FAQ011,Does my OSAP application automatically renew?,osap_application
-FAQ011,Must I submit a new OSAP application every academic year?,osap_application
-FAQ011,I received OSAP last year. Do I need to apply again?,osap_application
-FAQ011,Is one OSAP application enough for my entire program?,osap_application
-FAQ011,Do returning students need to renew their OSAP application?,osap_application
-FAQ011,Will last year's OSAP application cover another academic year?,osap_application
-FAQ011,How often do I need to reapply for OSAP funding?,osap_application
+FAQ011,Do I need to reapply for OSAP every year?,osap_reapplication
+FAQ011,Do I have to apply for OSAP again next year?,osap_reapplication
+FAQ011,Does my OSAP application automatically renew?,osap_reapplication
+FAQ011,Must I submit a new OSAP application every academic year?,osap_reapplication
+FAQ011,I received OSAP last year. Do I need to apply again?,osap_reapplication
+FAQ011,Is one OSAP application enough for my entire program?,osap_reapplication
+FAQ011,Do returning students need to renew their OSAP application?,osap_reapplication
+FAQ011,Will last year's OSAP application cover another academic year?,osap_reapplication
+FAQ011,How often do I need to reapply for OSAP funding?,osap_reapplication
 FAQ012,"How long does OSAP processing take, and how can I check my status?",osap_status
 FAQ012,How long does it usually take to process OSAP?,osap_status
 FAQ012,Where can I track the progress of my OSAP application?,osap_status
@@ -125,6 +128,9 @@ FAQ014,What if my OSAP funding doesn't cover all my tuition?,osap_fee_deferral
 FAQ014,Why isn't OSAP showing as the payer on my Student Portal?,osap_fee_deferral
 FAQ014,Can I postpone the portion of my tuition covered by approved OSAP funding?,osap_fee_deferral
 FAQ014,Where does the remaining OSAP funding go after tuition is paid?,osap_fee_deferral
+FAQ014,My student aid has been approved but not released; can I postpone the covered tuition portion?,osap_fee_deferral
+FAQ014,Do I need to pay the OSAP-funded portion of tuition upfront before funding is released?,osap_fee_deferral
+FAQ014,What conditions allow the college to put my tuition due date on hold while OSAP is processed?,osap_fee_deferral
 FAQ015,"How do I apply for scholarships, awards and bursaries?",student_awards
 FAQ015,Where can I apply for college scholarships?,student_awards
 FAQ015,How do I submit an application for student bursaries?,student_awards
@@ -143,6 +149,8 @@ FAQ016,Where can I find the form to release my personal information?,privacy_con
 FAQ016,Can my education agent receive information about my account?,privacy_consent
 FAQ016,How do I give another person permission to view my academic information?,privacy_consent
 FAQ016,Will the college discuss my personal records without my permission?,privacy_consent
+FAQ016,Is my dad allowed to discuss my tuition balance with the registrar?,privacy_consent
+FAQ016,What permission does a family member need to ask about my student account?,privacy_consent
 FAQ017,What should I do if I cannot log in to the Student Portal?,portal_access
 FAQ017,I can't log in to my Student Portal.,portal_access
 FAQ017,My college account is locked. What should I do?,portal_access
@@ -161,6 +169,11 @@ FAQ018,What do I need to do before requesting a refund after withdrawal?,refund_
 FAQ018,I submitted a refund request. How long should I wait?,refund_request
 FAQ018,Should I submit another refund form if I'm still waiting?,refund_request
 FAQ018,Where can I find information about requesting a tuition refund?,refund_request
+FAQ018,Where do I apply to have my course payment returned after unenrolling?,refund_request
+FAQ018,Can I recover the fees I paid for a class I am no longer taking?,refund_request
+FAQ018,I have already withdrawn and want to reclaim the tuition I paid. What form do I use?,refund_request
+FAQ018,Who handles requests to return fees for studies I have withdrawn from?,refund_request
+FAQ018,I no longer attend my program and want to claim a tuition reimbursement.,refund_request
 FAQ019,"Why can't I see my timetable, and how do I access it?",timetable_access
 FAQ019,Why is my class timetable not showing up?,timetable_access
 FAQ019,Where can I view my weekly class schedule?,timetable_access
@@ -224,3 +237,52 @@ FAQ025,How do I find the last day to add a class?,academic_dates
 FAQ025,Where are the official academic deadlines published?,academic_dates
 FAQ025,Which college webpage lists important dates for returning students?,academic_dates
 FAQ025,How can I check the academic deadlines for my current term?,academic_dates
+FAQ025,Which college calendar lists the cutoff dates for enrolment changes and tuition refunds?,academic_dates
+FAQ025,"Before I change my registration, where are this term's published deadlines?",academic_dates
+FAQ025,I need the official schedule of dates for switching courses this semester.,academic_dates
+OUT_OF_SCOPE,How much does a monthly bus pass cost?,out_of_scope
+OUT_OF_SCOPE,Does the college run a shuttle between campuses?,out_of_scope
+OUT_OF_SCOPE,Are there bicycle racks near the main entrance?,out_of_scope
+OUT_OF_SCOPE,Can visitors leave their cars on campus overnight?,out_of_scope
+OUT_OF_SCOPE,Which bus route goes to the Waterloo campus?,out_of_scope
+OUT_OF_SCOPE,What food is available at the campus cafe?,out_of_scope
+OUT_OF_SCOPE,Are there vegetarian meals in the food court?,out_of_scope
+OUT_OF_SCOPE,Can I use a meal plan to pay for lunch?,out_of_scope
+OUT_OF_SCOPE,Where can I find a microwave for my lunch?,out_of_scope
+OUT_OF_SCOPE,Does the coffee shop sell breakfast sandwiches?,out_of_scope
+OUT_OF_SCOPE,Are there furnished rooms in student residence?,out_of_scope
+OUT_OF_SCOPE,Can I choose my roommate for the fall semester?,out_of_scope
+OUT_OF_SCOPE,What is the monthly rent for campus housing?,out_of_scope
+OUT_OF_SCOPE,Does residence allow students to keep pets?,out_of_scope
+OUT_OF_SCOPE,How do I report a broken heater in my apartment?,out_of_scope
+OUT_OF_SCOPE,Where can I book a campus study room?,out_of_scope
+OUT_OF_SCOPE,How many books can I borrow at once?,out_of_scope
+OUT_OF_SCOPE,Does the recreation centre have a swimming pool?,out_of_scope
+OUT_OF_SCOPE,Can I reserve a locker for the semester?,out_of_scope
+OUT_OF_SCOPE,Where are the printers in the learning commons?,out_of_scope
+OUT_OF_SCOPE,Where can I get help writing a resume?,out_of_scope
+OUT_OF_SCOPE,Are there part-time jobs at the campus bookstore?,out_of_scope
+OUT_OF_SCOPE,When is the next employer networking event?,out_of_scope
+OUT_OF_SCOPE,How do I prepare for a job interview?,out_of_scope
+OUT_OF_SCOPE,Can I volunteer at the student association?,out_of_scope
+OUT_OF_SCOPE,Why does the moon change shape during the month?,out_of_scope
+OUT_OF_SCOPE,Can you recommend a recipe for banana bread?,out_of_scope
+OUT_OF_SCOPE,Who invented the telephone?,out_of_scope
+OUT_OF_SCOPE,How do I calculate the area of a triangle?,out_of_scope
+OUT_OF_SCOPE,What is the difference between a comet and an asteroid?,out_of_scope
+OUT_OF_SCOPE,Tell me a funny story about a cat.,out_of_scope
+OUT_OF_SCOPE,What is your favourite movie?,out_of_scope
+OUT_OF_SCOPE,Do you like listening to music?,out_of_scope
+OUT_OF_SCOPE,Can we play a guessing game?,out_of_scope
+OUT_OF_SCOPE,What should I watch this weekend?,out_of_scope
+OUT_OF_SCOPE,Can Ontario student aid cover my studies at a university overseas?,out_of_scope
+OUT_OF_SCOPE,Is my tuition eligible for a tax credit in another country?,out_of_scope
+OUT_OF_SCOPE,How much is the fee to replace a lost student ID card?,out_of_scope
+OUT_OF_SCOPE,Can I transfer credits from an overseas university?,out_of_scope
+OUT_OF_SCOPE,Does the campus bookstore refund opened textbooks?,out_of_scope
+OUT_OF_SCOPE,How do I apply for student loans through StudentAid BC?,out_of_scope
+OUT_OF_SCOPE,What is the income limit for Quebec's student financial assistance program?,out_of_scope
+OUT_OF_SCOPE,Can I use provincial student aid from Manitoba to study here?,out_of_scope
+OUT_OF_SCOPE,My phone won't connect to the college wireless network.,out_of_scope
+OUT_OF_SCOPE,Where do I find instructions for setting up eduroam?,out_of_scope
+OUT_OF_SCOPE,Who fixes the classroom projector when it stops working?,out_of_scope

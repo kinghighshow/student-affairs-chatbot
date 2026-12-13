@@ -4,10 +4,10 @@ Usage (from the project root):
     python -m src.train_intent          # hold-out check, then train the final model (~2 min on CPU)
     python -m src.train_intent --cv     # 5-fold cross-validation instead of one hold-out (~5 min)
 
-Each class is one FAQ answer (faq_id), not the intent name, because two pairs of
-FAQs share an intent label (osap_eligibility, osap_application) and the bot has
-to know which single answer to return. The intent name is looked up from
-faq_kb.csv afterwards.
+Each class represents a supported FAQ identifier or the reserved
+OUT_OF_SCOPE target. The chatbot retrieves supported answers by
+faq_id and returns a fallback response for unsupported predictions.
+The textual intent name is looked up from faq_kb.csv.
 
 Why fine-tune: a head on frozen DistilBERT embeddings reached about 0.69
 cross-validated accuracy. Letting DistilBERT's weights adapt to our 25 classes
@@ -88,7 +88,10 @@ def main():
     texts = np.array([t for t, _ in rows], dtype=object)
     labels = sorted({l for _, l in rows})
     y = np.array([labels.index(l) for _, l in rows])
-    print(f"{len(rows)} training sentences, {len(labels)} FAQ classes")
+    print(
+        f"{len(rows)} training sentences, "
+        f"{len(labels)} classifier classes"
+    )
 
     if args.cv:
         splits = list(StratifiedKFold(5, shuffle=True, random_state=SEED).split(texts, y))
@@ -102,10 +105,26 @@ def main():
         true += list(y[te]); pred += list(p); conf += list(c)
     true, pred, conf = map(np.array, (true, pred, conf))
     acc, f1 = accuracy_score(true, pred), f1_score(true, pred, average="macro")
-    kept = conf >= THRESHOLD
+    # Count only confident predictions of supported FAQ targets as answers.
+    predicted_labels = np.asarray(labels)[pred]
+
+    kept = (
+        (conf >= THRESHOLD)
+        & (predicted_labels != "OUT_OF_SCOPE")
+    )
+
+    answered_accuracy = (
+        float((pred[kept] == true[kept]).mean())
+        if kept.any()
+        else 0.0
+    )
+
     print(f"Unseen-sentence accuracy {acc:.3f}, macro F1 {f1:.3f}")
-    print(f"At confidence threshold {THRESHOLD}: answers {kept.mean():.0%}, "
-          f"accuracy on those {(pred[kept] == true[kept]).mean():.3f}")
+    print(
+        f"At confidence threshold {THRESHOLD}: "
+        f"answers {kept.mean():.0%}, "
+        f"accuracy on those {answered_accuracy:.3f}"
+    )
 
     print("Training the final model on all sentences")
     encoder, head = fine_tune(list(texts), y, len(labels))

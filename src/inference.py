@@ -14,6 +14,7 @@ from pathlib import Path
 import torch
 from torch import nn
 from transformers import AutoModel, AutoTokenizer
+from src.preprocessing import clean
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_DIR = ROOT / "model"
@@ -25,13 +26,6 @@ MAX_TOKENS = 128
 INTENT_PATH = MODEL_DIR / "intent_head.pt"
 INTENT_ENCODER_DIR = MODEL_DIR / "intent_encoder"
 DISTRESS_PATH = MODEL_DIR / "distress_head.pt"
-
-
-def clean(text):
-    """Light cleaning before tokenization. DistilBERT's own tokenizer lowercases
-    and splits words, so we only normalise quotes and whitespace here."""
-    text = text.replace("’", "'").replace("‘", "'")
-    return re.sub(r"\s+", " ", text).strip()
 
 
 class Embedder:
