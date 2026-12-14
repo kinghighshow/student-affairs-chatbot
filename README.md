@@ -42,6 +42,10 @@ All screenshots come from the running app (`python app.py`) with the frozen trai
 | John    | Knowledge base and data: FAQ dataset, training data, preprocessing |
 | Antonio | Safety, testing and documentation: distress data, evaluation, README and user manual |
 
+## Live demo
+
+Try it in the browser, no install needed: **[Student AI Support on Hugging Face](https://kinghighshow-student-affairs-chatbot.hf.space)** (Space page: [huggingface.co/spaces/KingHighshow/student-affairs-chatbot](https://huggingface.co/spaces/KingHighshow/student-affairs-chatbot)). It runs the same trained models as below; the first visit after a quiet spell can take a minute or two to wake up. How it is deployed: [documentation/huggingface_space.md](documentation/huggingface_space.md).
+
 ## Run the chatbot (trained models)
 
 ```bash
@@ -183,6 +187,9 @@ student-affairs-chatbot/
 │   └── user_manual.md
 ├── docs/images/            # Screenshots and architecture diagram used in this README
 ├── requirements.txt
+├── Dockerfile              # Hugging Face Space: trains the models in the image, serves with gunicorn
+├── requirements-space.txt  # Pinned runtime packages for the Space
+├── .github/workflows/      # Uploads main to the Hugging Face Space
 └── .env.example            # Optional local settings; copy to .env, never commit .env
 ```
 
