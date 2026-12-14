@@ -1,0 +1,35 @@
+{
+  "intent": {
+    "rows": 287,
+    "rows_changed_by_cleaning": 0,
+    "case_insensitive_duplicates": 0,
+    "words": {
+      "mean": 10.78,
+      "median": 11,
+      "max": 19
+    },
+    "subword_tokens": {
+      "mean": 13.55,
+      "median": 13,
+      "max": 22
+    },
+    "truncated_at_max_tokens": 0
+  },
+  "distress": {
+    "rows": 170,
+    "rows_changed_by_cleaning": 0,
+    "case_insensitive_duplicates": 0,
+    "words": {
+      "mean": 10.56,
+      "median": 10.0,
+      "max": 22
+    },
+    "subword_tokens": {
+      "mean": 13.48,
+      "median": 13.0,
+      "max": 26
+    },
+    "truncated_at_max_tokens": 0
+  },
+  "max_tokens": 128
+}

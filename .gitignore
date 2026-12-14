@@ -40,5 +40,8 @@ logs/
 .DS_Store
 Thumbs.db
 
-# Evaluation outputs (regenerate with python -m src.evaluate)
-results/
+# Pipeline outputs: DVC caches the data tables and model weights (see dvc.yaml).
+# The small JSON metrics, predictions and charts in results/ are committed so
+# the numbers can be read on GitHub; `dvc repro` regenerates them.
+data/interim/
+data/prepared/

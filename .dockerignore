@@ -14,3 +14,7 @@ data/raw/*
 !data/raw/README.md
 results
 logs
+.dvc/cache
+.dvc/tmp
+data/interim
+data/prepared

@@ -1,0 +1,8 @@
+{
+  "cv_accuracy": 0.9471,
+  "cv_precision": 0.9263,
+  "cv_recall": 0.9778,
+  "cv_f1": 0.9514,
+  "rows": 170,
+  "final_training_loss": 0.0068
+}

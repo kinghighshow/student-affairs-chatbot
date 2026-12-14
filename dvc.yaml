@@ -1,0 +1,108 @@
+# DVC pipeline: data -> preprocessing -> training -> evaluation -> demo check.
+# Run everything with `dvc repro`; DVC reruns only the stages whose code, data
+# or params.yaml values changed. `dvc dag` prints the graph, `dvc metrics show`
+# the results. The FAQ PDFs -> CSV step is John's reviewed notebook
+# (notebooks/john_knowledge_base.ipynb), so the pipeline starts from data/processed/.
+stages:
+  ingest:
+    cmd: python -m src.ingest
+    deps:
+      - src/ingest.py
+      - data/processed/faq_kb.csv
+      - data/processed/intent_train.csv
+      - data/processed/distress_train.csv
+      - data/processed/distress_keywords.txt
+      - tests/test_set.csv
+    outs:
+      - data/interim/intent_rows.csv
+      - data/interim/distress_rows.csv
+    metrics:
+      - results/data/ingest_report.json:
+          cache: false
+
+  preprocess:
+    cmd: python -m src.prepare_data
+    deps:
+      - src/prepare_data.py
+      - src/preprocessing.py
+      - data/interim/intent_rows.csv
+      - data/interim/distress_rows.csv
+    outs:
+      - data/prepared/intent.csv
+      - data/prepared/distress.csv
+    metrics:
+      - results/data/preprocess_report.json:
+          cache: false
+
+  train_intent:
+    cmd: python -m src.train_intent --data data/prepared/intent.csv
+    deps:
+      - src/train_intent.py
+      - src/training_utils.py
+      - src/inference.py
+      - data/prepared/intent.csv
+    params:
+      - seed
+      - intent
+    outs:
+      - model/intent_encoder
+      - model/intent_head.pt
+    metrics:
+      - results/metrics/intent_train.json:
+          cache: false
+
+  train_distress:
+    cmd: python -m src.train_distress --data data/prepared/distress.csv
+    deps:
+      - src/train_distress.py
+      - src/training_utils.py
+      - src/inference.py
+      - data/prepared/distress.csv
+    params:
+      - seed
+      - distress
+    outs:
+      - model/distress_head.pt
+    metrics:
+      - results/metrics/distress_train.json:
+          cache: false
+
+  evaluate:
+    cmd: python -m src.evaluate --backend model --out results/evaluation
+    deps:
+      - src/evaluate.py
+      - src/chatbot.py
+      - src/inference.py
+      - tests/test_set.csv
+      - data/processed/faq_kb.csv
+      - data/processed/distress_keywords.txt
+      - model/intent_encoder
+      - model/intent_head.pt
+      - model/distress_head.pt
+    metrics:
+      - results/evaluation/metrics.json:
+          cache: false
+    outs:
+      - results/evaluation/predictions.csv:
+          cache: false
+    plots:
+      - results/evaluation/escalation_confusion_matrix.png:
+          cache: false
+      - results/evaluation/escalation_metrics.png:
+          cache: false
+      - results/evaluation/escalation_by_category.png:
+          cache: false
+      - results/evaluation/intent_by_category.png:
+          cache: false
+
+  check_models:
+    cmd: python -m src.check_models --report results/check_models.json
+    deps:
+      - src/check_models.py
+      - src/chatbot.py
+      - model/intent_encoder
+      - model/intent_head.pt
+      - model/distress_head.pt
+    metrics:
+      - results/check_models.json:
+          cache: false

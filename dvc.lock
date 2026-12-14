@@ -1,0 +1,244 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python -m src.ingest
+    deps:
+    - path: data/processed/distress_keywords.txt
+      hash: md5
+      md5: 96d737b8c456cbfef6d6a3bd3b5555e3
+      size: 1513
+    - path: data/processed/distress_train.csv
+      hash: md5
+      md5: 1220c01e2bd63b15fa4a83d1285b7d80
+      size: 10429
+    - path: data/processed/faq_kb.csv
+      hash: md5
+      md5: e42b468ba7f62c06c2717c71fee47bb0
+      size: 17733
+    - path: data/processed/intent_train.csv
+      hash: md5
+      md5: ec9b8e5ceb289b3d8c504351944c73ee
+      size: 22045
+    - path: src/ingest.py
+      hash: md5
+      md5: cba1668ab0ac5245176db32013af35ff
+      size: 7618
+    - path: tests/test_set.csv
+      hash: md5
+      md5: 0b96e4a0ee5c28786e231f972363aa58
+      size: 5276
+    outs:
+    - path: data/interim/distress_rows.csv
+      hash: md5
+      md5: 5ac5fe0d21eeffa1805a63e9ba568187
+      size: 10258
+    - path: data/interim/intent_rows.csv
+      hash: md5
+      md5: c0a2987e88764d83f157acfb527da1c4
+      size: 17481
+    - path: results/data/ingest_report.json
+      hash: md5
+      md5: 194e09a31839221a84e6ebe721431900
+      size: 1408
+  preprocess:
+    cmd: python -m src.prepare_data
+    deps:
+    - path: data/interim/distress_rows.csv
+      hash: md5
+      md5: 5ac5fe0d21eeffa1805a63e9ba568187
+      size: 10258
+    - path: data/interim/intent_rows.csv
+      hash: md5
+      md5: c0a2987e88764d83f157acfb527da1c4
+      size: 17481
+    - path: src/prepare_data.py
+      hash: md5
+      md5: ac83e7d9eba71ee938ad1db532cb054b
+      size: 3338
+    - path: src/preprocessing.py
+      hash: md5
+      md5: 106f4591621744edb62e95ae0d8d0f70
+      size: 965
+    outs:
+    - path: data/prepared/distress.csv
+      hash: md5
+      md5: 5ac5fe0d21eeffa1805a63e9ba568187
+      size: 10258
+    - path: data/prepared/intent.csv
+      hash: md5
+      md5: c0a2987e88764d83f157acfb527da1c4
+      size: 17481
+    - path: results/data/preprocess_report.json
+      hash: md5
+      md5: b343dc4db14648d7e951e4ae3744a58b
+      size: 647
+  train_intent:
+    cmd: python -m src.train_intent --data data/prepared/intent.csv
+    deps:
+    - path: data/prepared/intent.csv
+      hash: md5
+      md5: c0a2987e88764d83f157acfb527da1c4
+      size: 17481
+    - path: src/inference.py
+      hash: md5
+      md5: f479bd1042a6fcbee81d760820379da5
+      size: 6854
+    - path: src/train_intent.py
+      hash: md5
+      md5: 173c86c27fdce861e154d3c16a05a1ea
+      size: 7359
+    - path: src/training_utils.py
+      hash: md5
+      md5: e93e1e0af686d7eea49af1343e08068a
+      size: 2367
+    params:
+      params.yaml:
+        intent:
+          epochs: 8
+          batch: 16
+          encoder_lr: 3e-05
+          head_lr: 0.001
+          threshold: 0.5
+        seed: 42
+    outs:
+    - path: model/intent_encoder
+      hash: md5
+      md5: a703fe713545bc6d0843ff8c20af2154.dir
+      size: 266175181
+      nfiles: 4
+    - path: model/intent_head.pt
+      hash: md5
+      md5: 8cfefd54621dd30da2b0f207baebbfb8
+      size: 817157
+    - path: results/metrics/intent_train.json
+      hash: md5
+      md5: 902c104d604dc86bf6c52b1a57ae6b79
+      size: 268
+  train_distress:
+    cmd: python -m src.train_distress --data data/prepared/distress.csv
+    deps:
+    - path: data/prepared/distress.csv
+      hash: md5
+      md5: 5ac5fe0d21eeffa1805a63e9ba568187
+      size: 10258
+    - path: src/inference.py
+      hash: md5
+      md5: f479bd1042a6fcbee81d760820379da5
+      size: 6854
+    - path: src/train_distress.py
+      hash: md5
+      md5: d47317a8c5e657c1c3f689c501d7f3ca
+      size: 3632
+    - path: src/training_utils.py
+      hash: md5
+      md5: e93e1e0af686d7eea49af1343e08068a
+      size: 2367
+    params:
+      params.yaml:
+        distress:
+          epochs: 200
+          threshold: 0.4
+        seed: 42
+    outs:
+    - path: model/distress_head.pt
+      hash: md5
+      md5: f37d889fe64ec8fc97035202bdce44a9
+      size: 199769
+    - path: results/metrics/distress_train.json
+      hash: md5
+      md5: 9c4735b0fecf9cfe8401dcc2686a3ff4
+      size: 143
+  evaluate:
+    cmd: python -m src.evaluate --backend model --out results/evaluation
+    deps:
+    - path: data/processed/distress_keywords.txt
+      hash: md5
+      md5: 96d737b8c456cbfef6d6a3bd3b5555e3
+      size: 1513
+    - path: data/processed/faq_kb.csv
+      hash: md5
+      md5: e42b468ba7f62c06c2717c71fee47bb0
+      size: 17733
+    - path: model/distress_head.pt
+      hash: md5
+      md5: f37d889fe64ec8fc97035202bdce44a9
+      size: 199769
+    - path: model/intent_encoder
+      hash: md5
+      md5: a703fe713545bc6d0843ff8c20af2154.dir
+      size: 266175181
+      nfiles: 4
+    - path: model/intent_head.pt
+      hash: md5
+      md5: 8cfefd54621dd30da2b0f207baebbfb8
+      size: 817157
+    - path: src/chatbot.py
+      hash: md5
+      md5: f6764bc0926053e23fb177aba82aa3d1
+      size: 4736
+    - path: src/evaluate.py
+      hash: md5
+      md5: 8983de085fe088a381df7b7aa99045e3
+      size: 9383
+    - path: src/inference.py
+      hash: md5
+      md5: f479bd1042a6fcbee81d760820379da5
+      size: 6854
+    - path: tests/test_set.csv
+      hash: md5
+      md5: 0b96e4a0ee5c28786e231f972363aa58
+      size: 5276
+    outs:
+    - path: results/evaluation/escalation_by_category.png
+      hash: md5
+      md5: 7732b003cf9534acb7712e03eb33673c
+      size: 62892
+    - path: results/evaluation/escalation_confusion_matrix.png
+      hash: md5
+      md5: 8ae32704db3da61266e67cc6e3cc9503
+      size: 35134
+    - path: results/evaluation/escalation_metrics.png
+      hash: md5
+      md5: a0999c0696afe6fbd3c4558351955ad6
+      size: 28478
+    - path: results/evaluation/intent_by_category.png
+      hash: md5
+      md5: 52163af3cb685785be4c1dfc3667f6b3
+      size: 31166
+    - path: results/evaluation/metrics.json
+      hash: md5
+      md5: 5c7c3eb7e65f79e45f7d81977cd2ea3b
+      size: 1465
+    - path: results/evaluation/predictions.csv
+      hash: md5
+      md5: b5e59fa1b1fe90044d9fec502ed11439
+      size: 7122
+  check_models:
+    cmd: python -m src.check_models --report results/check_models.json
+    deps:
+    - path: model/distress_head.pt
+      hash: md5
+      md5: f37d889fe64ec8fc97035202bdce44a9
+      size: 199769
+    - path: model/intent_encoder
+      hash: md5
+      md5: a703fe713545bc6d0843ff8c20af2154.dir
+      size: 266175181
+      nfiles: 4
+    - path: model/intent_head.pt
+      hash: md5
+      md5: 8cfefd54621dd30da2b0f207baebbfb8
+      size: 817157
+    - path: src/chatbot.py
+      hash: md5
+      md5: f6764bc0926053e23fb177aba82aa3d1
+      size: 4736
+    - path: src/check_models.py
+      hash: md5
+      md5: 5d8d7d8fddb9cee6a534f79e32b9f729
+      size: 5143
+    outs:
+    - path: results/check_models.json
+      hash: md5
+      md5: a276b8b950d7a72df19e0a381740184e
+      size: 59

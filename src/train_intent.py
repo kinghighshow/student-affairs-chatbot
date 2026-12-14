@@ -3,6 +3,10 @@
 Usage (from the project root):
     python -m src.train_intent          # hold-out check, then train the final model (~2 min on CPU)
     python -m src.train_intent --cv     # 5-fold cross-validation instead of one hold-out (~5 min)
+    dvc repro train_intent              # the same, as a stage of the DVC pipeline (dvc.yaml);
+                                        # reads the cleaned table from the preprocess stage
+
+Hyperparameters come from params.yaml (tracked by DVC).
 
 Each class represents a supported FAQ identifier or the reserved
 OUT_OF_SCOPE target. The chatbot retrieves supported answers by
@@ -14,13 +18,16 @@ cross-validated accuracy. Letting DistilBERT's weights adapt to our 25 classes
 (small learning rate, a few epochs) raised it to about 0.80.
 
 Steps:
-1. Load John's paraphrases (intent_train.csv) plus each FAQ's own question.
+1. Load John's paraphrases (intent_train.csv) plus each FAQ's own question
+   (src.ingest.build_intent_rows), or the cleaned table given with --data.
 2. Measure accuracy on unseen sentences (20% hold-out, or 5-fold with --cv).
 3. Retrain on all rows; save model/intent_encoder/ and model/intent_head.pt,
-   and record seed, versions, data hashes and metrics in model/manifest.json.
+   and record seed, versions, data hashes and metrics in model/manifest.json
+   and results/metrics/intent_train.json (with the per-epoch training loss).
 """
 import argparse
 import csv
+import json
 
 import numpy as np
 import torch
@@ -28,28 +35,34 @@ from sklearn.metrics import accuracy_score, f1_score
 from sklearn.model_selection import StratifiedKFold, train_test_split
 
 from src.inference import DATA_DIR, INTENT_ENCODER_DIR, INTENT_PATH, MODEL_DIR, Embedder, IntentHead
+from src.ingest import build_intent_rows
+from src.params import load_params
 from src.training_utils import SEED, set_seed, write_manifest
 
-EPOCHS = 8
-BATCH = 16
-ENCODER_LR = 3e-5   # small: nudge DistilBERT, don't overwrite it
-HEAD_LR = 1e-3
+_P = load_params()["intent"]
+EPOCHS = _P["epochs"]
+BATCH = _P["batch"]
+ENCODER_LR = _P["encoder_lr"]   # small: nudge DistilBERT, don't overwrite it
+HEAD_LR = _P["head_lr"]
 # Minimum softmax confidence to give an FAQ answer; below it the bot says it is
 # not sure and points to an advisor instead of guessing.
-THRESHOLD = 0.5
+THRESHOLD = _P["threshold"]
+METRICS_PATH = MODEL_DIR.parent / "results" / "metrics" / "intent_train.json"
 
 
-def load_rows():
-    rows = []
-    with (DATA_DIR / "faq_kb.csv").open(newline="", encoding="utf-8-sig") as f:
-        rows += [(r["question"], r["faq_id"]) for r in csv.DictReader(f)]
-    with (DATA_DIR / "intent_train.csv").open(newline="", encoding="utf-8-sig") as f:
-        rows += [(r["text"], r["faq_id"]) for r in csv.DictReader(f)]
-    return list(dict.fromkeys(rows))  # drop exact duplicates, keep order
+def load_rows(path=None):
+    """(text, faq_id) pairs. With a path, read the preprocess stage's cleaned
+    table (same rows and order; the encoder cleans text again, so the model
+    sees identical input either way)."""
+    if path is None:
+        return build_intent_rows()
+    with open(path, newline="", encoding="utf-8") as f:
+        return [(r["text"], r["faq_id"]) for r in csv.DictReader(f)]
 
 
-def fine_tune(texts, y, n_classes, seed=SEED):
-    """Fine-tune a fresh DistilBERT + head on (texts, y). Returns (encoder, head)."""
+def fine_tune(texts, y, n_classes, seed=SEED, history=None):
+    """Fine-tune a fresh DistilBERT + head on (texts, y). Returns (encoder, head).
+    If history is a list, the mean training loss of each epoch is appended."""
     set_seed(seed)
     encoder, head = Embedder(), IntentHead(n_classes)
     opt = torch.optim.AdamW([{"params": encoder.model.parameters(), "lr": ENCODER_LR},
@@ -69,6 +82,8 @@ def fine_tune(texts, y, n_classes, seed=SEED):
             opt.step()
             total += loss.item() * len(batch)
         print(f"  epoch {epoch + 1}/{EPOCHS}  loss {total / len(texts):.4f}", flush=True)
+        if history is not None:
+            history.append(round(total / len(texts), 4))
     encoder.model.eval(), head.eval()
     return encoder, head
 
@@ -82,9 +97,10 @@ def predict(encoder, head, texts):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--cv", action="store_true", help="5-fold cross-validation instead of a 20%% hold-out")
+    parser.add_argument("--data", help="cleaned intent table from the preprocess stage (default: build from data/processed)")
     args = parser.parse_args()
 
-    rows = load_rows()
+    rows = load_rows(args.data)
     texts = np.array([t for t, _ in rows], dtype=object)
     labels = sorted({l for _, l in rows})
     y = np.array([labels.index(l) for _, l in rows])
@@ -127,7 +143,8 @@ def main():
     )
 
     print("Training the final model on all sentences")
-    encoder, head = fine_tune(list(texts), y, len(labels))
+    loss_history = []
+    encoder, head = fine_tune(list(texts), y, len(labels), history=loss_history)
     MODEL_DIR.mkdir(exist_ok=True)
     encoder.model.save_pretrained(INTENT_ENCODER_DIR)
     encoder.tokenizer.save_pretrained(INTENT_ENCODER_DIR)
@@ -138,6 +155,8 @@ def main():
     write_manifest("intent", [DATA_DIR / "faq_kb.csv", DATA_DIR / "intent_train.csv"], metrics,
                    {"threshold": THRESHOLD, "epochs": EPOCHS, "batch": BATCH,
                     "encoder_lr": ENCODER_LR, "head_lr": HEAD_LR})
+    METRICS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    METRICS_PATH.write_text(json.dumps(dict(metrics, final_model_epoch_loss=loss_history), indent=2), encoding="utf-8")
     print(f"Saved model/{INTENT_ENCODER_DIR.name}/ and model/{INTENT_PATH.name}")
 
 

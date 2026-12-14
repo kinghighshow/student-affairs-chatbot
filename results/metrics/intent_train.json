@@ -1,0 +1,18 @@
+{
+  "validation": "20% hold-out",
+  "accuracy": 0.8276,
+  "macro_f1": 0.7582,
+  "answered_share": 0.7759,
+  "rows": 287,
+  "classes": 26,
+  "final_model_epoch_loss": [
+    3.1408,
+    2.4517,
+    1.5641,
+    0.6938,
+    0.2811,
+    0.1318,
+    0.0718,
+    0.0336
+  ]
+}

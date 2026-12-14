@@ -1,6 +1,7 @@
 """Pre-demo check: are the locally trained models the frozen ones? (owner: Sultan)
 
 Usage (from the project root, after training):  python -m src.check_models
+(The DVC pipeline runs it as its last stage and keeps results/check_models.json.)
 
 1. Loads both models exactly as the app does (fails clearly if any are missing).
 2. Compares model/manifest.json with the frozen reference below: same training
@@ -10,7 +11,10 @@ Usage (from the project root, after training):  python -m src.check_models
 
 Exit code 0 means ready for the demo; 1 means retrain or investigate.
 """
+import argparse
+import json
 import sys
+from pathlib import Path
 
 from src.chatbot import ChatBot
 from src.inference import DATA_DIR, ENCODER_REVISION
@@ -88,11 +92,18 @@ def check_demo(bot):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--report", type=Path, help="also write the result as JSON (used by the DVC pipeline)")
+    args = parser.parse_args()
     print("Loading models ...")
     bot = ChatBot()
     problems = check_manifest(bot.predictor.manifest)
     print("Demo messages:")
     problems += check_demo(bot)
+    if args.report:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(json.dumps({"ready": not problems, "demo_messages": len(DEMO),
+                                           "problems": problems}, indent=2), encoding="utf-8")
     if problems:
         print("\nNOT READY:\n  " + "\n  ".join(problems))
         sys.exit(1)

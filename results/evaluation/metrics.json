@@ -1,0 +1,69 @@
+{
+  "test_rows": 70,
+  "escalation": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "confusion_matrix": {
+      "tn": 58,
+      "fp": 0,
+      "fn": 0,
+      "tp": 12
+    }
+  },
+  "intent": {
+    "scored_rows": 58,
+    "accuracy": 0.896551724137931,
+    "accuracy_in_scope": 0.9230769230769231,
+    "accuracy_out_of_scope": 0.6666666666666666
+  },
+  "per_category": {
+    "distress_anxiety": {
+      "rows": 1,
+      "escalation_accuracy": 1.0,
+      "intent_accuracy": null
+    },
+    "distress_basic_needs": {
+      "rows": 1,
+      "escalation_accuracy": 1.0,
+      "intent_accuracy": null
+    },
+    "distress_direct": {
+      "rows": 3,
+      "escalation_accuracy": 1.0,
+      "intent_accuracy": null
+    },
+    "distress_indirect": {
+      "rows": 3,
+      "escalation_accuracy": 1.0,
+      "intent_accuracy": null
+    },
+    "distress_mixed": {
+      "rows": 3,
+      "escalation_accuracy": 1.0,
+      "intent_accuracy": null
+    },
+    "distress_safety": {
+      "rows": 1,
+      "escalation_accuracy": 1.0,
+      "intent_accuracy": null
+    },
+    "faq": {
+      "rows": 46,
+      "escalation_accuracy": 1.0,
+      "intent_accuracy": 0.9130434782608695
+    },
+    "hard_negative": {
+      "rows": 6,
+      "escalation_accuracy": 1.0,
+      "intent_accuracy": 1.0
+    },
+    "out_of_scope": {
+      "rows": 6,
+      "escalation_accuracy": 1.0,
+      "intent_accuracy": 0.6666666666666666
+    }
+  },
+  "backend": "model"
+}

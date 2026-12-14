@@ -24,6 +24,10 @@ matplotlib>=3.8,<4
 # PDF extraction for the knowledge base notebook
 pdfplumber>=0.11,<1
 
+# Pipeline orchestration (dvc.yaml) and its parameters file
+dvc>=3.50,<4
+pyyaml>=6.0,<7
+
 # Testing
 pytest>=8.0
 

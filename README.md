@@ -52,15 +52,38 @@ Try it in the browser, no install needed: **[Student AI Support on Hugging Face]
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m src.train_intent       # once, ~2-4 min on a laptop CPU; downloads DistilBERT
-python -m src.train_distress     # once, ~10 s
-python -m src.check_models       # confirms the models match the frozen reference
+dvc repro                        # the whole pipeline, ~3-5 min on a laptop CPU; downloads DistilBERT
 python app.py                    # http://127.0.0.1:5000/
 ```
 
-The trained weights go in `model/` and are not committed (about 260 MB), so each of us trains once locally. Use `python app.py --host 0.0.0.0` to test from a phone on the same Wi-Fi.
+`dvc repro` validates the data, trains both models, evaluates them on the test set and runs the pre-demo check, which must end with `READY`. The trained weights go in `model/` and are not committed (about 260 MB): DVC keeps them in its local cache and rebuilds them from the committed data, seeds and parameters. Use `python app.py --host 0.0.0.0` to test from a phone on the same Wi-Fi.
 
-To evaluate on Antonio's test set: `python -m src.evaluate --backend model` (loads the models directly), or `python -m src.evaluate --backend api` against the running app.
+Without DVC, the same steps run by hand: `python -m src.train_intent`, `python -m src.train_distress`, `python -m src.check_models`, then `python -m src.evaluate --backend model` (or `--backend api` against the running app).
+
+## Reproducible pipeline (DVC)
+
+[`dvc.yaml`](dvc.yaml) orchestrates the offline lane of the architecture as six stages. `dvc repro` reruns only the stages whose code, data or parameters changed; [`dvc.lock`](dvc.lock) records the hash of every input and output of the committed run.
+
+```
+ingest ─► preprocess ─┬─► train_intent ───┬─► evaluate
+                      └─► train_distress ─┴─► check_models
+```
+
+| Stage | What it does | Output |
+|---|---|---|
+| `ingest` (`src/ingest.py`) | Validates the CSVs in `data/processed/` (columns, labels, every `faq_id` known, no test question in training) and assembles the training tables | `data/interim/`, [`results/data/ingest_report.json`](results/data/ingest_report.json) |
+| `preprocess` (`src/prepare_data.py`) | Cleans the text with the shared `clean()` and checks token lengths against the 128-token limit | `data/prepared/`, [`results/data/preprocess_report.json`](results/data/preprocess_report.json) |
+| `train_intent` | Hold-out validation, then fine-tunes DistilBERT + head on all rows | `model/intent_encoder/`, `model/intent_head.pt`, [`results/metrics/intent_train.json`](results/metrics/intent_train.json) |
+| `train_distress` | 5-fold CV, then trains the distress head | `model/distress_head.pt`, [`results/metrics/distress_train.json`](results/metrics/distress_train.json) |
+| `evaluate` | Runs the 70-question test set through the full chatbot | [`results/evaluation/`](results/evaluation/) metrics, predictions and charts |
+| `check_models` | Compares the build with the frozen reference and runs the 8 demo messages | [`results/check_models.json`](results/check_models.json) |
+
+Hyperparameters live in [`params.yaml`](params.yaml), which DVC tracks. Useful commands: `dvc dag` (the graph), `dvc metrics show` (all metrics), `dvc params diff` (what changed). The FAQ PDFs to CSV step is John's [knowledge-base notebook](notebooks/john_knowledge_base.ipynb), because it includes a manual review of every answer, so the automated pipeline starts from the reviewed CSVs.
+
+## Notebooks
+
+- [**Models, system design and evaluation**](notebooks/model_and_evaluation.ipynb): why the preprocessing, models, thresholds and escalation logic are designed the way they are, a benchmark against TF-IDF and frozen DistilBERT, threshold trade-offs, a distress ablation, end-to-end results and an error analysis. Run it after `dvc repro`; its charts are also in [documentation/evaluation/notebook/](documentation/evaluation/notebook/).
+- [**Knowledge base and data preparation**](notebooks/john_knowledge_base.ipynb): from the FAQ PDFs to the training datasets.
 
 ### Frozen models (14 December 2026)
 
@@ -143,15 +166,21 @@ The Dec 13 models add John's `OUT_OF_SCOPE` class (46 off-topic training example
 
 The errors from the Dec 11 run guided the Dec 13 data changes, so the test set is now a development benchmark rather than an independent one. A fresh set of unseen questions is needed to measure how well the system generalizes.
 
-## Planned team pipeline
-
-Every message goes through one pipeline, and the distress check always runs before any answer is given.
+**Why fine-tune DistilBERT?** On the same 58 unseen paraphrases, TF-IDF with logistic regression reaches 0.59 accuracy, frozen DistilBERT with a trained head 0.67, and our fine-tuned model 0.83. The [models and evaluation notebook](notebooks/model_and_evaluation.ipynb) has this benchmark, the threshold trade-offs, a distress ablation (keywords alone catch 4 of 12, the whole-message model 10, per-sentence scoring 12) and an error analysis of every wrong answer.
 
 <p align="center">
-  <img src="docs/images/architecture.png" alt="System architecture: offline data and training lane, and the online message pipeline with the distress gate first" width="900">
-  <br>
-  <em>System architecture: the offline lane builds and checks the models once; the online lane handles every chat message.</em>
+  <img src="documentation/evaluation/notebook/intent_model_comparison.png" alt="Intent accuracy on unseen paraphrases: TF-IDF 0.59, frozen DistilBERT 0.67, fine-tuned DistilBERT 0.83" width="640">
 </p>
+
+## System architecture
+
+<p align="center">
+  <img src="docs/images/architecture.png" alt="System architecture: the offline DVC pipeline (ingest, preprocess, train intent and distress, evaluate, check) and the online message pipeline with the distress gate first" width="900">
+  <br>
+  <em>The offline lane is the DVC pipeline that builds and checks the models; the online lane handles every chat message. Source: <a href="docs/images/architecture.html">architecture.html</a>.</em>
+</p>
+
+Every message goes through one pipeline, and the distress check always runs before any answer is given.
 
 1. **Ask**: the student types a question in the web chat page, which sends it to the Flask API.
 2. **Understand**: the text is cleaned, then encoded with DistilBERT (mean-pooled 768-d sentence embeddings).
@@ -167,7 +196,12 @@ The `/chat` API contract is in [documentation/eche/API_CONTRACT.md](documentatio
 ```
 student-affairs-chatbot/
 ├── app.py                  # Entry point: starts the Flask app
+├── dvc.yaml, dvc.lock      # DVC pipeline: ingest -> preprocess -> train -> evaluate -> check
+├── params.yaml             # Training hyperparameters tracked by DVC
 ├── src/
+│   ├── ingest.py           # DVC stage: validate the datasets and build the training tables
+│   ├── prepare_data.py     # DVC stage: clean the training text, check token lengths
+│   ├── params.py           # Reads params.yaml
 │   ├── preprocessing.py    # Text cleaning, tokenization, normalization
 │   ├── inference.py        # Load models; DistilBERT embeddings; intent + distress prediction
 │   ├── chatbot.py          # Response generator, FAQ retrieval and off-ramp logic
@@ -180,7 +214,10 @@ student-affairs-chatbot/
 ├── static/                 # Front end: HTML, CSS and JavaScript chat page
 ├── data/
 │   ├── raw/                # Original FAQ PDFs (not committed, see data/raw/README.md)
-│   └── processed/          # faq_kb.csv, intent_train.csv, distress_train.csv, distress_keywords.txt
+│   ├── processed/          # faq_kb.csv, intent_train.csv, distress_train.csv, distress_keywords.txt
+│   └── interim/, prepared/ # Pipeline intermediates (DVC outputs, not committed)
+├── notebooks/              # Knowledge-base notebook and the models + evaluation notebook
+├── results/                # Pipeline metrics, predictions and charts (committed)
 ├── model/                  # Saved model weights and manifest.json (not committed)
 ├── tests/                  # Test set and unit tests
 ├── documentation/

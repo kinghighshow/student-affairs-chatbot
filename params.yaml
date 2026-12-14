@@ -1,0 +1,15 @@
+# Hyperparameters for the DVC pipeline (dvc.yaml). These are the values of the
+# frozen Dec 14 models: changing one makes `dvc repro` retrain the affected
+# stages, and `python -m src.check_models` will then report the drift.
+seed: 42
+
+intent:
+  epochs: 8
+  batch: 16
+  encoder_lr: 3.0e-5   # small: nudge DistilBERT, don't overwrite it
+  head_lr: 1.0e-3
+  threshold: 0.5       # minimum softmax confidence to give an FAQ answer
+
+distress:
+  epochs: 200
+  threshold: 0.4       # below 0.5 on purpose: a missed student is worse than an extra advisor link
