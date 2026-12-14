@@ -44,7 +44,7 @@ All screenshots come from the running app (`python app.py`) with the frozen trai
 
 ## Live demo
 
-Try it in the browser, no install needed: **[Student AI Support on Hugging Face](https://huggingface.co/spaces/HF_USERNAME/student-affairs-chatbot)**. It runs the same trained models as below; the first visit after a quiet spell can take a minute or two to wake up. How it is deployed: [documentation/huggingface_space.md](documentation/huggingface_space.md).
+Try it in the browser, no install needed: **[Student AI Support on Hugging Face](https://kinghighshow-student-affairs-chatbot.hf.space)** (Space page: [huggingface.co/spaces/KingHighshow/student-affairs-chatbot](https://huggingface.co/spaces/KingHighshow/student-affairs-chatbot)). It runs the same trained models as below; the first visit after a quiet spell can take a minute or two to wake up. How it is deployed: [documentation/huggingface_space.md](documentation/huggingface_space.md).
 
 ## Run the chatbot (trained models)
 

@@ -3,7 +3,7 @@
 The chatbot runs as a public [Hugging Face Space](https://huggingface.co/docs/hub/spaces-sdks-docker)
 (Docker SDK, free CPU hardware). Anyone with the link can use it, with no account or install:
 
-    https://<hf-username>-student-affairs-chatbot.hf.space
+    https://kinghighshow-student-affairs-chatbot.hf.space
 
 ## How it works
 
@@ -23,7 +23,7 @@ The chatbot runs as a public [Hugging Face Space](https://huggingface.co/docs/hu
    Settings > Access Tokens > Create new token.
 2. On GitHub, open the repo's Settings > Secrets and variables > Actions:
    - **Secrets** tab: add `HF_TOKEN` with the token.
-   - **Variables** tab: add `HF_SPACE` with `<hf-username>/student-affairs-chatbot`.
+   - **Variables** tab: add `HF_SPACE` with `KingHighshow/student-affairs-chatbot`.
 3. Run the workflow: Actions > Deploy to Hugging Face Space > Run workflow (or push to `main`).
    The first run creates the Space as public.
 4. Watch the build on the Space's page under **Logs**. When it shows `Running`, open the link above.
