@@ -21,12 +21,24 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python -m src.train_intent       # once, ~2-4 min on a laptop CPU; downloads DistilBERT
 python -m src.train_distress     # once, ~10 s
+python -m src.check_models       # confirms the models match the frozen reference
 python app.py                    # http://127.0.0.1:5000/
 ```
 
 The trained weights go in `model/` and are not committed (about 260 MB), so each of us trains once locally. Use `python app.py --host 0.0.0.0` to test from a phone on the same Wi-Fi.
 
-To evaluate the running app on Antonio's test set: `python -m src.evaluate --backend api`.
+To evaluate on Antonio's test set: `python -m src.evaluate --backend model` (loads the models directly), or `python -m src.evaluate --backend api` against the running app.
+
+### Frozen models (14 December 2026)
+
+The final models are frozen so anyone on the team can rebuild the exact same ones:
+
+- **Fixed inputs:** the Dec 13 data in `data/processed/` and DistilBERT pinned to Hugging Face revision `12040acc` (`ENCODER_REVISION` in `src/inference.py`).
+- **Fixed randomness:** seed 42 for Python, NumPy and PyTorch, with deterministic PyTorch kernels (`src/training_utils.py`).
+- **Recorded build:** every training run writes `model/manifest.json` with the seed, settings, library versions, data hashes and validation metrics.
+- **Check before use:** `python -m src.check_models` compares that manifest with the frozen reference (intent hold-out accuracy 0.8276 and macro F1 0.7582; distress CV accuracy 0.9471 and recall 0.9778) and runs the eight demo messages through the bot. It prints `READY` or what to fix.
+
+Retraining twice with the same versions gives identical metrics. Other CPUs or library builds can differ slightly, so the check allows ±0.03.
 
 Eche's lightweight preview (`python3 preview_ui.py`, port 8010) still works without any ML libraries. It uses keyword matching instead of the trained models, and is kept as the baseline to compare against. See [Eche's handoff](documentation/eche/ECHE_HANDOFF.md).
 
@@ -112,18 +124,19 @@ student-affairs-chatbot/
 │   ├── api.py              # Flask routes (/chat) and static page serving
 │   ├── train_intent.py     # Fine-tune DistilBERT + PyTorch head for intent (25 FAQs + OUT_OF_SCOPE)
 │   ├── train_distress.py   # Train the distress classifier head on frozen DistilBERT
-│   ├── training_utils.py   # Seeds and the shared training loop
+│   ├── training_utils.py   # Seeds, the shared training loop and the model manifest
+│   ├── check_models.py     # Pre-demo check against the frozen models
 │   └── evaluate.py         # Accuracy, F1 and confusion matrix on the test set
 ├── static/                 # Front end: HTML, CSS and JavaScript chat page
 ├── data/
 │   ├── raw/                # Original FAQ PDFs (not committed, see data/raw/README.md)
 │   └── processed/          # faq_kb.csv, intent_train.csv, distress_train.csv, distress_keywords.txt
-├── model/                  # Saved model weights (not committed)
+├── model/                  # Saved model weights and manifest.json (not committed)
 ├── tests/                  # Test set and unit tests
 ├── documentation/
 │   └── user_manual.md
 ├── requirements.txt
-└── .env.example            # Copy to .env and add your API key; never commit .env
+└── .env.example            # Optional local settings; copy to .env, never commit .env
 ```
 
 The raw FAQ PDFs are not stored in this repository. Place them in `data/raw/` before running any data preparation (see `data/raw/README.md`).

@@ -8,32 +8,48 @@ PyTorch head on top of it:
 - distress: the original, frozen DistilBERT with a trained head
   (train_distress.py), saved in model/distress_head.pt.
 """
+import json
 import re
 from pathlib import Path
 
 import torch
 from torch import nn
 from transformers import AutoModel, AutoTokenizer
+from transformers.utils import logging as hf_logging
+
 from src.preprocessing import clean
+
+# DistilBERT's checkpoint includes a masked-language-model layer we do not use;
+# hide the long "UNEXPECTED keys" load report and progress bars so the demo
+# console stays readable.
+hf_logging.set_verbosity_error()
+hf_logging.disable_progress_bar()
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_DIR = ROOT / "model"
 DATA_DIR = ROOT / "data" / "processed"
 ENCODER_NAME = "distilbert-base-uncased"
+# Frozen: the exact Hugging Face commit of distilbert-base-uncased we trained on,
+# so a later update to the hub model cannot silently change our results.
+ENCODER_REVISION = "12040accade4e8a0f71eabdb258fecc2e7e948be"
 EMBED_DIM = 768
 MAX_TOKENS = 128
 
 INTENT_PATH = MODEL_DIR / "intent_head.pt"
 INTENT_ENCODER_DIR = MODEL_DIR / "intent_encoder"
 DISTRESS_PATH = MODEL_DIR / "distress_head.pt"
+MANIFEST_PATH = MODEL_DIR / "manifest.json"
 
 
 class Embedder:
     """DistilBERT encoder that turns sentences into 768-d vectors (mean pooling)."""
 
     def __init__(self, name=ENCODER_NAME):
-        self.tokenizer = AutoTokenizer.from_pretrained(str(name))
-        self.model = AutoModel.from_pretrained(str(name))
+        # The pinned revision applies to the hub model; a local folder (our
+        # fine-tuned intent encoder) is loaded as saved.
+        revision = ENCODER_REVISION if str(name) == ENCODER_NAME else None
+        self.tokenizer = AutoTokenizer.from_pretrained(str(name), revision=revision)
+        self.model = AutoModel.from_pretrained(str(name), revision=revision)
         self.model.eval()
 
     def tokenize(self, texts):
@@ -117,6 +133,9 @@ class Predictor:
         self.distress_head.eval()
 
         self.keywords = load_keywords()
+        # Written by the training scripts: versions, seed, data hashes and metrics.
+        manifest = model_dir / MANIFEST_PATH.name
+        self.manifest = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
 
     @torch.no_grad()
     def predict(self, text):

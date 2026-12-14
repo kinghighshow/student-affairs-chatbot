@@ -16,11 +16,11 @@ cross-validated accuracy. Letting DistilBERT's weights adapt to our 25 classes
 Steps:
 1. Load John's paraphrases (intent_train.csv) plus each FAQ's own question.
 2. Measure accuracy on unseen sentences (20% hold-out, or 5-fold with --cv).
-3. Retrain on all rows; save model/intent_encoder/ and model/intent_head.pt.
+3. Retrain on all rows; save model/intent_encoder/ and model/intent_head.pt,
+   and record seed, versions, data hashes and metrics in model/manifest.json.
 """
 import argparse
 import csv
-import json
 
 import numpy as np
 import torch
@@ -28,7 +28,7 @@ from sklearn.metrics import accuracy_score, f1_score
 from sklearn.model_selection import StratifiedKFold, train_test_split
 
 from src.inference import DATA_DIR, INTENT_ENCODER_DIR, INTENT_PATH, MODEL_DIR, Embedder, IntentHead
-from src.training_utils import SEED, set_seed
+from src.training_utils import SEED, set_seed, write_manifest
 
 EPOCHS = 8
 BATCH = 16
@@ -132,10 +132,12 @@ def main():
     encoder.model.save_pretrained(INTENT_ENCODER_DIR)
     encoder.tokenizer.save_pretrained(INTENT_ENCODER_DIR)
     torch.save({"state_dict": head.state_dict(), "labels": labels, "threshold": THRESHOLD}, INTENT_PATH)
-    metrics = {"validation": "5-fold CV" if args.cv else "20% hold-out", "accuracy": round(acc, 4),
-               "macro_f1": round(f1, 4), "threshold": THRESHOLD, "answered_share": round(float(kept.mean()), 4),
-               "rows": len(rows), "classes": len(labels), "epochs": EPOCHS}
-    (MODEL_DIR / "intent_metrics.json").write_text(json.dumps(metrics, indent=2))
+    metrics = {"validation": "5-fold CV" if args.cv else "20% hold-out", "accuracy": round(float(acc), 4),
+               "macro_f1": round(float(f1), 4), "answered_share": round(float(kept.mean()), 4),
+               "rows": len(rows), "classes": len(labels)}
+    write_manifest("intent", [DATA_DIR / "faq_kb.csv", DATA_DIR / "intent_train.csv"], metrics,
+                   {"threshold": THRESHOLD, "epochs": EPOCHS, "batch": BATCH,
+                    "encoder_lr": ENCODER_LR, "head_lr": HEAD_LR})
     print(f"Saved model/{INTENT_ENCODER_DIR.name}/ and model/{INTENT_PATH.name}")
 
 

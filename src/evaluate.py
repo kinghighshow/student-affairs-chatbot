@@ -3,6 +3,7 @@
 Usage (from the project root):
     python -m src.evaluate                       # evaluates the current backend
     python -m src.evaluate --backend faq_service # Eche's local FAQ baseline
+    python -m src.evaluate --backend model       # Sultan's trained models, in-process (no server needed)
     python -m src.evaluate --backend api --url http://127.0.0.1:5000/chat
 
 Every backend returns, for one message, whether it escalated to an advisor and
@@ -50,6 +51,16 @@ def faq_service_backend():
     return predict
 
 
+def model_backend():
+    from src.chatbot import ChatBot
+    bot = ChatBot()
+
+    def predict(text):
+        result = bot.respond(text)
+        return {"escalate": bool(result.get("escalate")), "intent": result.get("intent") or NO_ANSWER}
+    return predict
+
+
 def api_backend(url):
     intents = load_faq_intents()
 
@@ -63,7 +74,7 @@ def api_backend(url):
     return predict
 
 
-BACKENDS = {"faq_service": faq_service_backend}
+BACKENDS = {"faq_service": faq_service_backend, "model": model_backend}
 
 
 def load_test_set():

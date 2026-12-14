@@ -11,7 +11,6 @@ Missing a student in distress is worse than an unnecessary advisor link, so the
 threshold is set below 0.5 to favour recall.
 """
 import csv
-import json
 
 import numpy as np
 import torch
@@ -19,9 +18,10 @@ from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_sc
 from sklearn.model_selection import StratifiedKFold
 
 from src.inference import DATA_DIR, DISTRESS_PATH, MODEL_DIR, DistressHead, Embedder
-from src.training_utils import SEED, set_seed, train_head
+from src.training_utils import SEED, set_seed, train_head, write_manifest
 
 THRESHOLD = 0.4
+EPOCHS = 200
 
 
 def main():
@@ -39,7 +39,7 @@ def main():
     for fold, (tr, te) in enumerate(StratifiedKFold(5, shuffle=True, random_state=SEED).split(x, y)):
         set_seed(SEED + fold)
         head = DistressHead()
-        train_head(head, x[tr], y[tr], torch.nn.BCEWithLogitsLoss(), epochs=200)
+        train_head(head, x[tr], y[tr], torch.nn.BCEWithLogitsLoss(), epochs=EPOCHS)
         with torch.no_grad():
             probs[te] = torch.sigmoid(head(x[te])).numpy()
 
@@ -51,12 +51,13 @@ def main():
 
     set_seed()
     head = DistressHead()
-    loss = train_head(head, x, y, torch.nn.BCEWithLogitsLoss(), epochs=200)
+    loss = train_head(head, x, y, torch.nn.BCEWithLogitsLoss(), epochs=EPOCHS)
     print(f"Final training loss {loss:.4f}")
 
     MODEL_DIR.mkdir(exist_ok=True)
     torch.save({"state_dict": head.state_dict(), "threshold": THRESHOLD}, DISTRESS_PATH)
-    (MODEL_DIR / "distress_metrics.json").write_text(json.dumps(dict(m, threshold=THRESHOLD, rows=len(rows)), indent=2))
+    write_manifest("distress", [DATA_DIR / "distress_train.csv"], dict(m, rows=len(rows)),
+                   {"threshold": THRESHOLD, "epochs": EPOCHS})
     print(f"Saved {DISTRESS_PATH.relative_to(MODEL_DIR.parent)}")
 
 

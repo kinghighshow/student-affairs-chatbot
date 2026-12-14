@@ -1,26 +1,28 @@
-# Web app
-flask>=3.0
-python-dotenv>=1.0
+# Student Affairs chatbot: Python 3.10-3.13.
+# The frozen models were trained and checked on Python 3.13 with torch 2.15,
+# transformers 5.27, scikit-learn 1.10 and numpy 2.5; each training run records
+# the exact versions in model/manifest.json. Upper bounds keep a future major
+# release from changing results before the presentation.
 
-# NLP preprocessing
-spacy>=3.7
-nltk>=3.8
+# Web app
+flask>=3.0,<4
+python-dotenv>=1.0,<2
+
+# NLP preprocessing (spaCy tokenizer used by src/preprocessing.py)
+spacy>=3.7,<4
 
 # LLM backbone and deep learning
-torch>=2.2
-transformers>=4.40
+torch>=2.2,<3
+transformers>=4.40,<6
 
 # Classic ML, data handling and evaluation
-scikit-learn>=1.4
-pandas>=2.1
-numpy>=1.26
-matplotlib>=3.8
+scikit-learn>=1.4,<2
+pandas>=2.1,<4
+numpy>=1.26,<3
+matplotlib>=3.8,<4
 
-# PDF extraction for building the knowledge base
-pdfplumber>=0.11
-
-# Optional LLM fallback
-openai>=1.30
+# PDF extraction for the knowledge base notebook
+pdfplumber>=0.11,<1
 
 # Testing
 pytest>=8.0
