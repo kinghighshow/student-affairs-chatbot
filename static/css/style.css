@@ -97,3 +97,5 @@ dialog.modal-closing::backdrop{animation:modal-backdrop-out 220ms ease both}
 #escalation p{text-align:left}
 #escalation .dialog-actions{justify-content:flex-end;margin-top:20px}
 @media(max-width:480px){#escalation .dialog-actions{flex-direction:column-reverse}#escalation .dialog-actions>*{width:100%}}
+/* iOS Safari zooms the page into any focused field under 16px; keep the composer at 16px on phones and tablets. */
+@media(max-width:760px),(pointer:coarse){textarea{font-size:16px}}
