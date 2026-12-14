@@ -4,6 +4,35 @@ A proof-of-concept chatbot that answers routine Student Affairs questions from C
 
 Final project for **CSCN8010 – Foundations of Machine Learning Frameworks**, Conestoga College, Fall 2026.
 
+<p align="center">
+  <img src="docs/images/chat-faq-answer.png" alt="The chatbot answering 'How do I pay my tuition fees?' with the official FAQ answer and its source" width="820">
+  <br>
+  <em>The trained chatbot answering a tuition question from the official FAQ, with the source document and page.</em>
+</p>
+
+## Screenshots
+
+All screenshots come from the running app (`python app.py`) with the frozen trained models.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/chat-welcome.png" alt="Welcome screen with suggested questions"></td>
+    <td width="50%"><img src="docs/images/chat-distress-escalation.png" alt="A fees question mixed with distress opens the Student Success Advisor pop-up"></td>
+  </tr>
+  <tr>
+    <td><em>Welcome screen with suggested questions.</em></td>
+    <td><em>Distress hidden inside a fees question is caught, and the Student Success Advisor pop-up opens instead of an FAQ answer.</em></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/chat-clarification.png" alt="The bot asks a follow-up question for 'How do I register?'"></td>
+    <td><img src="docs/images/chat-off-topic.png" alt="The bot declines an off-topic pizza question and points to an advisor"></td>
+  </tr>
+  <tr>
+    <td><em>A broad question gets a follow-up question instead of a guess.</em></td>
+    <td><em>An off-topic question is declined (<code>OUT_OF_SCOPE</code>) and the student is pointed to an advisor.</em></td>
+  </tr>
+</table>
+
 ## Team
 
 | Member  | Role                              |
@@ -88,6 +117,17 @@ The original 70-question evaluation dataset informed subsequent refinements and 
 
 Final numbers on Antonio's 70-question test set. Full details, charts and error analysis: [evaluation report](documentation/evaluation_report.md).
 
+<table>
+  <tr>
+    <td width="42%"><img src="documentation/evaluation/escalation_confusion_matrix.png" alt="Escalation confusion matrix: 58 true negatives, 12 true positives, no errors"></td>
+    <td width="58%"><img src="documentation/evaluation/intent_by_category.png" alt="Intent accuracy by category: FAQ 0.91, hard negatives 1.00, out of scope 0.67"></td>
+  </tr>
+  <tr>
+    <td><em>Escalation confusion matrix: all 12 distress messages caught, no false alarms.</em></td>
+    <td><em>Intent accuracy by test category (final Dec 13 models).</em></td>
+  </tr>
+</table>
+
 | | Keyword baseline (`preview_ui.py`) | Trained models, Dec 11 | Trained models, final (Dec 13) |
 |---|---|---|---|
 | Distress caught (recall, 12 messages) | 4 of 12 | 12 of 12 | 12 of 12 |
@@ -102,6 +142,12 @@ The errors from the Dec 11 run guided the Dec 13 data changes, so the test set i
 ## Planned team pipeline
 
 Every message goes through one pipeline, and the distress check always runs before any answer is given.
+
+<p align="center">
+  <img src="docs/images/architecture.png" alt="System architecture: offline data and training lane, and the online message pipeline with the distress gate first" width="900">
+  <br>
+  <em>System architecture: the offline lane builds and checks the models once; the online lane handles every chat message.</em>
+</p>
 
 1. **Ask**: the student types a question in the web chat page, which sends it to the Flask API.
 2. **Understand**: the text is cleaned, then encoded with DistilBERT (mean-pooled 768-d sentence embeddings).
@@ -135,6 +181,7 @@ student-affairs-chatbot/
 ├── tests/                  # Test set and unit tests
 ├── documentation/
 │   └── user_manual.md
+├── docs/images/            # Screenshots and architecture diagram used in this README
 ├── requirements.txt
 └── .env.example            # Optional local settings; copy to .env, never commit .env
 ```
