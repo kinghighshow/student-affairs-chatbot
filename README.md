@@ -72,18 +72,20 @@ The institutional source documents contain historical Winter 2024 information an
 
 The original 70-question evaluation dataset informed subsequent refinements and should therefore be treated as a development regression benchmark. A fresh independent evaluation is recommended before drawing conclusions about generalization.
 
-## Results (11 December 2026)
+## Results (13 December 2026)
 
-| | Keyword baseline (`preview_ui.py`) | Trained models (`app.py`) |
-|---|---|---|
-| Distress recall (12 distress messages) | 0.33 | 1.00 |
-| Distress precision | 1.00 | 1.00 |
-| FAQ intent accuracy (52 in-scope questions) | 0.48 | 0.96 |
-| Off-topic questions correctly declined (6) | 0.83 | 0.17 |
+Final numbers on Antonio's 70-question test set. Full details, charts and error analysis: [evaluation report](documentation/evaluation_report.md).
 
-Intent classifier on unseen paraphrases during training (5-fold cross-validation): accuracy 0.83, macro F1 0.83. Distress classifier alone (5-fold): accuracy 0.95, recall 0.98.
+| | Keyword baseline (`preview_ui.py`) | Trained models, Dec 11 | Trained models, final (Dec 13) |
+|---|---|---|---|
+| Distress caught (recall, 12 messages) | 4 of 12 | 12 of 12 | 12 of 12 |
+| False alarms | 0 | 0 | 0 |
+| In-scope FAQ questions answered correctly (52) | 0.48 | 0.96 | 0.92 |
+| Off-topic questions correctly declined (6) | 5 of 6 | 1 of 6 | 4 of 6 |
 
-Known gap: the intent model has no "out of scope" class, so off-topic questions (parking, Wi-Fi, library hours) get matched to the closest FAQ with high confidence. Adding out-of-scope training examples is the next data task.
+The Dec 13 models add John's `OUT_OF_SCOPE` class (46 off-topic training examples), which fixed most off-topic answers at the cost of two in-scope errors. Intent classifier on unseen paraphrases (20% hold-out): accuracy 0.83, macro F1 0.76. Distress classifier alone (5-fold cross-validation): accuracy 0.95, recall 0.98.
+
+The errors from the Dec 11 run guided the Dec 13 data changes, so the test set is now a development benchmark rather than an independent one. A fresh set of unseen questions is needed to measure how well the system generalizes.
 
 ## Planned team pipeline
 
@@ -92,8 +94,9 @@ Every message goes through one pipeline, and the distress check always runs befo
 1. **Ask**: the student types a question in the web chat page, which sends it to the Flask API.
 2. **Understand**: the text is cleaned, then encoded with DistilBERT (mean-pooled 768-d sentence embeddings).
 3. **Protect**: the distress detector checks the message first: Antonio's keyword list OR a PyTorch classifier on frozen DistilBERT embeddings (each sentence is also scored on its own, so distress mixed into an FAQ question is caught). If distress is found, the bot shows a supportive message and the Student Success advisor link.
-4. **Answer**: otherwise, the intent classifier (DistilBERT fine-tuned with a PyTorch head, one class per FAQ) picks the official FAQ answer and returns it with its source.
-5. **Off-ramp**: if the intent classifier's confidence is below 0.5, the bot says it is not sure and points to an advisor instead of guessing.
+4. **Clarify**: a broad question such as "how do I register?" gets a follow-up question (elective, course change or timetable?) instead of a guess.
+5. **Answer**: otherwise, the intent classifier (DistilBERT fine-tuned with a PyTorch head; 26 classes = 25 FAQs + `OUT_OF_SCOPE`) picks the official FAQ answer and returns it with its source.
+6. **Off-ramp**: if the classifier predicts `OUT_OF_SCOPE` or its confidence is below 0.5, the bot says it is not sure and points to an advisor instead of guessing.
 
 The `/chat` API contract is in [documentation/eche/API_CONTRACT.md](documentation/eche/API_CONTRACT.md). Responses also include `intent`, `faq_id`, `confidence` and `kind` for evaluation.
 
@@ -107,7 +110,7 @@ student-affairs-chatbot/
 │   ├── inference.py        # Load models; DistilBERT embeddings; intent + distress prediction
 │   ├── chatbot.py          # Response generator, FAQ retrieval and off-ramp logic
 │   ├── api.py              # Flask routes (/chat) and static page serving
-│   ├── train_intent.py     # Fine-tune DistilBERT + PyTorch head for intent (one class per FAQ)
+│   ├── train_intent.py     # Fine-tune DistilBERT + PyTorch head for intent (25 FAQs + OUT_OF_SCOPE)
 │   ├── train_distress.py   # Train the distress classifier head on frozen DistilBERT
 │   ├── training_utils.py   # Seeds and the shared training loop
 │   └── evaluate.py         # Accuracy, F1 and confusion matrix on the test set
